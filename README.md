@@ -46,6 +46,16 @@ VERSION           2.0.0
 
 两版并存的用途：1.0.0 是可对照的初稿，2.0.0 是提交版。差异全部来自内部互审的逐条核对。
 
+
+## 提交清单
+
+- [CHECKLIST.md](CHECKLIST.md) — 逐条对照官方规范的提交前检查表（命名、格式、页数、查重）
+- [docs/control_sheet/](docs/control_sheet/) — 控制页模板（`.docx`）与签署扫描说明
+- [docs/summary_sheet/](docs/summary_sheet/) — 摘要页模板
+- `submit/` — 已按规范命名：`Capmcm263XXXXX.pdf` + `Capmcm263XXXXXfj.zip`
+
+**还差两样只有你能做**：队号（替换文件名里的 `XXXXX`）、控制页打印签名扫描。
+
 ## 复现
 
 ```bash
