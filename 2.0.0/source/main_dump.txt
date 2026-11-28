@@ -1,0 +1,905 @@
+Team#apmcm263XXXXX
+TeamNumber: apmcm263XXXXX
+ProblemChosen: C
+2026APMCMsummarysheet
+African penguins (Spheniscus demersus) are critically endangered and depend on acoustic contact at sea to
+maintain group cohesion and to recruit conspecifics to foraging aggregations. We integrate three datasets
+suppliedwiththeproblem—acousticmeasurementsof108sea-surfacecalls(44flat,40modulated,24two-
+voice),278playbacktrialsorganisedas139pairedcall–controlexperiments,andpropagationcorrelationsat
+sevendistancesfrom4to256m—intoasinglechainthatrunsfromsignalstructuretoconservationadvice.
+Fortheacousticquestionweshowthatthethreecalltypesdiffermainlyalongthefrequencyaxis: peak
+frequency separates the groups after Holm correction (H = 12 .28, p = 0 .013), whereas duration, Q25 and
+Q75donot. Aclassifierrestrictedtothesixsharedacousticfeaturesreachesonlyamacro- F1 of0.458,and
+0.952whenthestructuralindicators(presenceofasecondfundamental,presenceofapulserate)areadmitted;
+thedifferenceislabelleakage,notacousticinformation.
+For the propagation question we fuse spectrogram, amplitude-spectrum and envelope correlations into
+a composite fidelityF (d). Fidelity is nearly flat to 32 m and collapses between 64 and 256 m. At the
+operationalthreshold τ = 0.5theeffectiverangesare84.7m(flat),144.6m(modulated)and169.7m(two-
+voice)underanequal-weightscheme,buttherankingismodel-dependent: afour-parameterWeibullreverses
+themodulated/two-voiceorder.
+For the behavioural question we exploit the paired design. Natural calls raise the response rate from
+12.9% to 64.8% (McNemar OR= 37 .0, 95% CI 9.9–311). In a GEE with experiment-level clustering, call
+type (OR 13.7–22.4 versus control), distance (OR 0.49 pere-fold, p = 0 .008) and group size (OR 0.94 per
+bird, p = 0.0045)areassociatedwithresponse;contextisnotafteradjustment. Thedistributionoftheeight
+responsecombinationschangesunderplayback(pairedpermutation p = 0 .0002),andtimetofirstresponse
+hasamedianofabout2swithadistancemultiplierof1.27per e-fold.
+For the conservation question we define the Communication Effectiveness Index CEI(d) = F (d) ×
+Precruit(d), a product of two necessary conditions rather than a compensable weighted sum. Its half-
+effectiveness radii are 137 m (flat), 175 m (modulated) and 203 m (two-voice) empirically, with the
+two-voice value falling to 158 m under a logistic fit. Under a 3 dB noise increase these shrink to 102, 141
+and171m. Wetranslatetheindexintoaprecautionary200mnoise-managementbufferwitha3dBlimitin
+the0.5–2kHzband,andwestateexplicitlywhatthedatacannotsupport: noresponseisnotthesameasno
+perception,andtheabsenceofacall-typeeffectonspecificcombinationsisapowerlimitation,notevidence
+ofequivalence.
+Keywords: acoustic communication paired playback design censored latency composite fidelity
+communicationeffectivenessindex
+Team#apmcm263XXXXX
+Contents
+1. Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1
+2. Data,designandnotation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+3. Problem1: acousticcharacterisationandclassification . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+4. Problem2: propagation,fidelityandeffectiverange . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+5. Problem3: behaviouralresponsetoplayback . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+6. Problem4: communicationeffectivenessandconservation . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+7. Uncertainty,robustnessandlimitations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+8. Conclusions. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+9. References. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+A. Reproducibilityanddataavailability . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+Team#apmcm263XXXXX Page1of 24
+1. Introduction
+1.1 Background
+TheAfricanpenguin( Spheniscus demersus)islistedascriticallyendangered,anditspopulationdecline
+hasbeenlinkedtothespatialmismatchbetweenbreedingcoloniesandthelocationofprey. Atsea,penguins
+forageingroupsandappeartousevocalsignalstomaintaincontact,coordinatedivingandrecruitconspecifics
+tofeedingaggregations. Unlikevisualorchemicalsignals,soundpropagatesoverhundredsofmetresinthe
+shallowcoastalwaterwherethesebirdsforage,whichmakesacousticstheplausiblechannelforgroup-level
+coordination. A conservation programme that wishes to reduce acoustic disturbance therefore needs three
+quantities that connect to one another: the acoustic structure that carries identity and intent, the physical
+distance over which that structure survives, and the behavioural probability that a bird responds once the
+signalisaudible.
+The problem supplies exactly these three pieces of evidence, but not their connection. Acoustic mea-
+surements describe what the calls look like; propagation recordings describe how the signal degrades with
+distance;playbackexperimentsdescribehowoftenpenguinsreact. Modellingtheconnectionisnotamatter
+of stacking three models. It requires deciding what counts as “hearing”, what counts as “responding”, and
+howthetwoshouldbecombinedsothattheresultcanbeusedtosizeaprotectedbuffer.
+1.2 Problemrestatement
+Weareaskedtoanswerfourlinkedquestions.
+1. Characterisethethreecalltypes(flat,modulated,two-voice)usingthesuppliedacousticmeasurements;
+identify which features separate them; build a classifier and use at least two nonparametric tests; and
+namethekeyacousticindicatorsthatlaterquestionsshouldcarryforward.
+2. Fuse the three propagation correlations into a fidelity measure that varies with distance; fit degradation
+modelsforeachcalltype;defineagradedthresholdscheme;estimatetheeffectivecommunicationrange
+undertwocriteria,withuncertaintyranges;andconductsensitivityanalysesoverthresholds,weightsand
+modelfamilies.
+3. Analyse the playback experiments: compare natural calls with controls, relate response to context, call
+type, distance and group size within one modelling framework, describe the distribution of the eight
+possibleresponsecombinations,modelresponselatency,andproduceanumericaltableforrepresentative
+conditions.
+4. Combine fidelity and recruitment probability into a single communication-effectiveness index; state its
+functional form and the ecological interpretation of its weights; use it to estimate an effective radius or
+an expected number of responders; and translate the result into conservation recommendations together
+withthelimitationsofthedata.
+1.3 Approachandcontributions
+Ourapproachfollowsthecausalchainratherthanthequestionnaire. Thecontributionsweclaimarethe
+following.
+• Wetreattheplaybackexperimentasapaireddesignthroughout. The139experimentseachcontain
+one natural call and one control under the same date and context. Analyses that ignore this structure
+underestimate the call effect by a factor of nearly three (OR 12.4 instead of 37.0) and can make the
+distance effect disappear entirely. Every inferential statement in Section5 is therefore built on within-
+paircontrastsoronclusteredestimatingequations.
+Team#apmcm263XXXXX Page2of 24
+• Weseparatephysicalaudibilityfrombehaviouralrecruitment. The fidelity indexF (d)answers “is
+the signal still recognisable”; the recruitment probabilityPrecruit(d) answers “will a bird come”. Their
+product, not their weighted sum, is the quantity a manager needs, because a signal that cannot be heard
+cannotrecruitandasignalthatisheardneednotrecruit. ThisistheindexofSection 6.
+• We model non-response as censoring rather than as a zero.The problem states explicitly that no
+response does not mean no perception. We therefore split the analysis into a response probability and
+a latency model, carry non-responders as right-censored observations in the Kaplan–Meier summary,
+andreportbothaconditionalmedian(amongresponders)andarestrictedmeansurvivaltimethatkeeps
+non-respondersinthedenominator.
+• Wereportrangesinsteadofpointvalueswhereverthedatasupportmorethanonedefensiblemodel.
+Threeofthesevenanalyticchoicesweexamine—theweightontheenvelopecorrelation,therecognition
+thresholdandthefamilyofthedecaycurve—eachmovetheestimatedradiusbytensofmetres,andin
+one case reverse the ranking of call types. Reporting a single “true” radius would misrepresent what is
+known.
+Section 2 describes the data and the assumptions that the rest of the paper depends on. Sections3–
+6 answer the four problems. Section7 collects the uncertainty analysis and the limitations, and Section8
+concludes.
+Figure1Technicalroute. Threedatasourcesfeedthreeparallelanalyses,whicharecombinedintooneindexandtrans-
+latedintoconservationadvice.
+Thefoursectionsarenotfouressays;theyformonechain,andeverylinkisexplicit. Problem1returns
+three spectral indicators (F01, Fpeak, Q50) and the statement that the call types differ along the frequency
+axis. Problem2returnsthefidelitysurface Ft(d)builtfromallthreepropagationmetrics. Problem3returns
+the recruitment probabilityPrecruit(d | c, t) and the latency distribution. Problem 4 multiplies the first two
+into the index and reads the radii off it. If any link is missing, the next section cannot be computed: this is
+whywedonotreportasingle“combined”modelthatwouldblurtheprovenanceofeachnumber.
+2. Data,designandnotation
+2.1 Threedatasets
+Theproblemsuppliesthreekindsofevidence,summarisedinTable 1.
+The acoustic file contains 44 flat, 40 modulated and 24 two-voice calls. Two fields arestructurally
+missing rather than lost: the second fundamentalF02 exists only for two-voice calls (24/24 present, 0/84
+Team#apmcm263XXXXX Page3of 24
+Table1 Datasetsusedinthispaper.
+Source Content Shape Usedin
+Data01 acousticmeasurementsofsea-surfacecalls 108calls ×11fields Problem1
+Data02 playbacktrials,pairedcall/control 278rows=139pairs ×40fields Problem3,4
+Data03–11 propagationcorrelationsat7distances 9files ×300rows ×7distances Problem2,4
+elsewhere),andthepulserateispresentformodulated(34/40)andtwo-voice(20/24)callsbutneverforflat
+calls(0/44). Thisstructureisapropertyofthecalltypes,andtreatingitasanordinarycovariatewouldleak
+thelabelintotheclassifier;Section 3quantifiesthatleakage.
+2.2 Thepairedplaybackdesign
+Eachofthe139experiments( expID)containsexactlytworows: onenaturalcallandonecontrol,played
+onthesamedateandinthesamebehaviouralcontext. Thisisamatched-pairdesign,anditisthesinglemost
+importantstructuralfactinthedataset. Threeconsequencesfollow.
+First, the comparison of interest is within-pair. A test that pools the 139 call rows and the 139 con-
+trol rows discards the matching and attenuates the effect: the pooled odds ratio is 12.4, whereas the paired
+McNemaroddsratiois37.0(Section 5.1 ).
+Second, matching is complete at the level of date and context but not at the level of distance. All 139
+pairsshareadateandacontext;only49pairsshareadistance,andtheremaining90differbybetween −150
+and +120 m. Pairing is therefore a group-level device, not a distance-matched one. We use the pair as the
+clustering unit (generalised estimating equations with an exchangeable working correlation) and report an
+equal-distancesubsetasasensitivityanalysisratherthanastheprimaryestimate.
+Third, the 139 call trials reuse 28 distinct playback tracks (plus one pseudo-track for the control), with
+a mean of 4.96 trials per track. Trials are therefore not independent at the level of the stimulus either. The
+track-levelintraclasscorrelationofresponseis0.079,whichissmallbutnon-zero;wetreatitasasensitivity
+dimensionratherthanasasecondrandomeffectintheprimarymodel,becausethenumberoftrackspercall
+typeissmall(11,7and10).
+2.3 Derivedoutcomesanddefinitionalsensitivity
+The response indicators in Data02 are derived quantities, not independent observations. The identities
+holdforall278rowswithoutexception:
+HeadsUpYesNo =1{HeadsUpDuration > 0}, (1)
+ApproachYesNo =1{ApproachDuration > 0}, (2)
+VocalYesNo=1{VocalNcalls >VocalNcallsBefore}, (3)
+ResponseYesNo =HeadsUp ∨Vocal∨Approach. (4)
+The third identity deserves emphasis. VocalYesNo measures anet increase over the pre-playback
+baseline, not the occurrence of any vocalisation. Four rows therefore have VocalYesNo= 0 while
+VocalNcalls> 0: the bird vocalised after playback, but less than it had before. These rows are not
+data errors, and we do not delete them. To show that the conclusions do not depend on this convention, we
+recomputetheresponsecountsunderthreealternativedefinitions(Table 2).
+Acrossthethreealternativesthenumberofany-responsetrialsmovesbetween108and112andthecon-
+trolcountbetween18and20,sothequalitativeconclusionsofSection 5arenotanartefactofthedefinition.
+Team#apmcm263XXXXX Page4of 24
+Table2 Definitionalsensitivityoftheresponsecounts. S0istheprimarydefinition.
+Scenario Definition Vocalevents Anyresponse Controlresponses
+S0 netincrease(primary) 81 108 18
+S1 anypost-playbackvocalisation 85 111 20
+S2 approachattempt(latencyrecorded) 81 109 18
+S3 S1andS2combined 85 112 20
+2.4 Thenestedstructureofthepropagationdata
+Eachoftheninepropagationfilescontains300rowsandsevencolumns,oneperdistance. Therowsare
+not300independenttrials. Theyform30contiguousblocksoftenrows,andeachblockcorrespondstoone
+call-level unit measured at all seven distances. A block indicator alone explains 55.7% (two-voice), 72.2%
+(flat) and 80.2% (modulated) of the row-level variance in fidelity; the median design effect is 6.46, which
+correspondstoaneffectivesamplesizeofabout46perdistanceratherthan300. Anyintervalcomputedby
+resamplingrowsindependentlyistoonarrowbyafactorofabout2.5. Alluncertaintystatementsabout F (d)
+inthispaperthereforeusea blockbootstrapthatresamplesthe30blocks,nottherows.
+Within a call type, the missing-value pattern is identical across the three metrics, which confirms that
+thethreecolumnsdescribethesametrialsandcanbeaveragedrow-wise. Acrosscalltypestherowscannot
+bematched,becausenotrialidentifierisshared; weneverassumethatrow ioftheflatfileandrow iofthe
+modulatedfilearethesameevent.
+2.5 Assumptions
+Fourassumptionscarrytheanalysis,andeachisstatedwiththeevidencethatsupportsit.
+A1 Thethreecorrelationsmeasureonelatentfidelity. Supportedbythestrongcorrelationbetweenthe
+spectrogram and amplitude-spectrum metrics (r = 0 .81–0.97 per call type). We nevertheless treat the
+equalweightingasachoice,notafact,andvaryitinSection 6.5 .
+A2 The playback pair is exchangeable within an experiment.Justified by design (same date, context
+and,in49pairs,samedistance);relaxedbytheequal-distancesubset.
+A3 Censoringisnon-informativeat W = 60 s. Theobservationwindowisnotrecordedinthedata;60
+s is the upper bound of the duration field and exceeds the largest observed latency (47.8 s). We varyW
+over48,90and120s.
+A4 Fidelityandrecruitmentaremultiplicativelyseparable. Thisisamodellingchoicewithanecolog-
+icaljustification(twonecessaryconditions),notatestablelaw;wesaysoexplicitlyinSection 6.
+3. Problem1: acousticcharacterisationandclassification
+3.1 Whatthecallslooklike
+Thedatasetcontains108calls: 44flat,40modulatedand24two-voice. Sixdescriptorsareavailablefor
+everycall—duration,thefirstfundamental F01,thepeakfrequency,andthethreespectralquartiles—while
+twofurtherdescriptorsexistonlyforsometypes. Thesecondfundamental F02ispresentforall24two-voice
+calls and for none of the other 84; the pulse rate is present for 34 of 40 modulated and 20 of 24 two-voice
+callsbutfornoflatcall. Thesearestructuralpropertiesofthecalltypes,notmeasurementfailures.
+Table3 gives the median and interquartile range of the six shared descriptors, and Figure2 shows the
+fulldistributions.
+Team#apmcm263XXXXX Page5of 24
+Table3 Descriptivestatisticsofthesixsharedacousticfeatures. Median[Q1,Q3].
+Feature flat( n = 44) mod( n = 40) tv( n = 24)
+Duration(s) 0.367[0.315,0.432] 0.394[0.349,0.446] 0.383[0.344,0.462]
+F01 (Hz) 298.0[266.8,310.0] 287.0[271.5,298.5] 274.5[263.8,282.0]
+Fpeak(Hz) 916.0[825.5,964.3] 831.0[285.0,906.8] 829.5[296.0,912.8]
+Q25(Hz) 537.5[468.0,622.3] 501.0[460.3,557.3] 495.0[407.0,587.3]
+Q50(Hz) 908.0[825.5,937.0] 864.5[821.5,900.0] 844.5[826.8,891.5]
+Q75(Hz) 1099.0[986.0,1195.8] 1097.5[1030.3,1151.0] 1083.0[1018.3,1118.8]
+F02 (Hz) absent absent 303.5[299.8,315.8]
+PulseRate(Hz) absent 28.4[21.7,35.7] 31.1[27.5,35.3]
+Figure2Distributionsofthesixsharedacousticfeaturesbycalltype. Boxesshowtheinterquartilerange,thewhiteline
+themedian,andwhiskersextendto1.5timestheinterquartilerange.
+Twofeaturesofthetabledeservecommentbeforeanytestisrun. First,durationisalmostconstantacross
+types (medians 0.367, 0.394 and 0.383 s), so it cannot carry much discriminative information. Second, the
+peak frequency has a strongly skewed distribution for modulated and two-voice calls: the medians are 831
+and 830 Hz, but the lower quartiles fall to about 290 Hz and the means (667 and 676 Hz) sit far below the
+medians. A handful of low-frequency outliers therefore inflates the variance, which is why the rank-based
+testsbelowarepreferabletoanyanalysisofmeans.
+3.2 Twononparametrictests
+WefirstapplyaKruskal–Wallistesttoeachofthesixsharedfeaturesandcorrectthesix p-valueswith
+the Holm procedure. Only the features that survive this omnibus correction are then examined pairwise
+withMann–Whitney U tests,whicharethemselvesHolm-correctedtogetherwiththemodulated–two-voice
+comparisonofpulserate. Table 4givestheomnibusresults.
+Onlypeakfrequencysurvivescorrection. Thefirstfundamentalismarginal( p = 0.052)andthemedian
+frequencydoesnotsurvive( p = 0.161),eventhoughbothshowamonotonedecreasefromflattomodulated
+to two-voice. The effect sizes tell the same story:ε2 = 0 .098for peak frequency against 0.068 forF01 and
+0.042forQ50,andessentiallyzeroforduration,Q25andQ75.
+Team#apmcm263XXXXX Page6of 24
+Table4 Kruskal–Wallistestsacrossthethreecalltypes,Holm-correctedoversixfeatures.
+Feature H (2df) Holm-adjusted p ε 2
+Duration 2.523 0.850 0.005
+F01 9.144 0.052 0.068
+Fpeak 12.280 0.013 0.098
+Q25 2.157 0.850 0.001
+Q50 6.425 0.161 0.042
+Q75 0.520 0.850 0.000
+Table5 Pairwise Mann–Whitney tests for the features examined, Holm-corrected. Rank-biserialr is positive when
+thefirsttypetendstotakelargervalues.
+Feature Comparison Adjusted p Rank-biserial r
+Fpeak flatvsmod 0.0051 0.409
+Fpeak flatvstv 0.0314 0.379
+Fpeak modvstv 0.956 −0.009
+PulseRate modvstv 0.557 −0.179
+The pairwise tests confirm where the separation lies, and the pattern is not the one a casual reading of
+themedianswouldsuggest. Flatcallsdifferfrombothmodulatedandtwo-voicecallsinpeakfrequency,but
+modulated and two-voice calls do not differ from each other. The difference between call types is therefore
+carried mainly by the position of the spectral peak, and only secondarily byF01; once flat is separated, the
+remainingtwotypesareacousticallycloseonallcontinuousdescriptors.
+3.3 Classificationandtheleakagetrap
+Theproblemasksforaclassifierandforthemacro-averaged F1,notaccuracyalone,becausetheclasses
+areunbalanced(44/40/24againstamajority-classbaselineof0.407). Wefitarandomforestandamultinomial
+logisticregressionundertwofeaturescopes. The sharedscopeusesthesixfeaturesavailableforallcalls;the
+fullscopeaddsthepresenceindicatorsfor F02 andforthepulserate,togetherwiththeirmissing-valueflags.
+Bothareevaluatedwithstratifiedfive-foldcross-validationrepeatedfivetimes,withhyper-parameterstuned
+byaninnerthree-foldsplit,andadditionallybyholdingoutwholerecordingdates.
+Table6 Classificationperformance(meanoverfiverepeatsofstratifiedfive-foldcross-validation).
+Scope Model Accuracy Macro- F1 Recallflat Recallmod Recalltv
+Shared Randomforest 0.470 0.458 0.523 0.450 0.408
+Shared Logistic 0.385 0.373 0.482 0.265 0.408
+Full Randomforest 0.944 0.952 1.000 0.850 1.000
+Full Logistic 0.939 0.947 0.986 0.850 1.000
+Dateholdout,sharedforest 0.389 0.363 — — —
+Dateholdout,fullforest 0.944 0.952 — — —
+Thegapbetweenthetwoscopesisthemostimportantresultinthissection,anditisawarningratherthan
+Team#apmcm263XXXXX Page7of 24
+asuccess. Thefull-scopeclassifierreachesamacro- F1of0.952becausethepresenceofasecondfundamental
+identifiestwo-voicecallsperfectlyandthepresenceofapulserateidentifiesflatcalls. Thatislabelleakage:
+the “feature” is a restatement of the class. The honest measure of acoustic separability is the shared-scope
+result,0.458,whichisonlyslightlyabovethemajority-classbaselineandcollapsesto0.363whenwholedates
+areheldout. Wereportboth,andwedonotclaimthatthecalltypesareacousticallyseparableoncontinuous
+descriptorsalone.
+Permutationimportanceandsignificancedisagreeinoneplace. Importanceconcentrateson F01(0.084)
+and Q50 (0.033), with Fpeak lower (0.019); significance after Holm correction selects Fpeak alone. The
+sourceanalysisresolvesthisbycombiningthetwoviewsandreports F01,Q50andFpeakasthekeyshared
+indicators, which is the set carried into Problems 2 and 3. The disagreement is interpretable rather than
+troubling: importancemeasureshowmuchatreeensembleusesafeaturegiventheothers,whereastherank
+testmeasuresmarginalseparation,andFpeakseparatesflatfromtheothertwowhilebeinglargelyredundant
+with F01 andQ50oncethoseareavailable.
+3.4 Informationfunctionandtransmissionrobustness
+The three call types are not three labels for the same signal. The acoustic evidence suggests a division
+oflabourthatthelatersectionstestbehaviourally.
+Flat calls have the highest first fundamental (298 Hz) and the highest peak frequency (916 Hz), the
+narrowest spectral spread, and no pulse structure. A pure tone of this kind is easy to localise and easy to
+detect against low-frequency noise, but it carries little fine structure, so it can signal presence more easily
+thanidentity.
+Modulatedcallsaddapulserate(median28.4Hz)andabroaderpeakdistribution. Thetemporalmod-
+ulation provides redundancy in the time domain, which is what survives when the spectrum is distorted by
+multipathpropagation.
+Two-voicecallscarryasecondfundamentalat303.5Hzinadditiontothefirstat274.5Hz. Thisisthe
+only structural feature that is unique to a call type, and it is the feature that makes the full-scope classifier
+lookexcellent. Itsfunctionisplausiblyredundancyacrossfrequencybands: ifonebandismaskedbynoise,
+theotherstillcarriesthepattern.
+Theseinterpretationsarehypotheses,notresults,andwelabelthemassuch. Whatthedataestablishis
+narrower: the three types differ in where their spectral energy sits and in whether they carry a second band
+orapulsetrain. WhetherthosedifferencesmatterfortransmissionisthequestionofSection 4,andwhether
+theymatterforbehaviouristhequestionofSection 5.
+Hand-off to later sections. Three indicators are carried forward:F01 as the carrier of the fundamental,
+Fpeak as the most statistically distinct descriptor, and Q50 as a robust summary of spectral placement. The
+structuralindicators( F02present,pulseratepresent)arecarriedforwardas calltypedefinitions,notasacous-
+ticcovariates,preciselybecausetheywouldleakthelabel.
+4. Problem2: propagation,fidelityandeffectiverange
+4.1 Fromthreecorrelationstoonefidelityindex
+Foreachcalltypethearchivesuppliesthreecorrelationseriesmeasuredagainstthe1mreferencerecord-
+ing: aspectrogramcorrelation,anamplitude-spectrumcorrelationandanenvelopecorrelation,eachatseven
+distancesfrom4to256m. Theproblemrequiresallthreetoentertheanalysisjointly,sowedefine
+Ft(d) =
+∑
+m∈{spec,amp,env}
+wm rm,t(d),
+∑
+m
+wm = 1, (5)
+Team#apmcm263XXXXX Page8of 24
+withequalweightsasthebaseline. Theindexliesin [0, 1]byconstruction,sinceeach r isacorrelation,and
+requiresnoseparatenormalisation: at4mallthreecalltypesalreadysitbetween0.63and0.92,sothescale
+isanchoredbythedataratherthanbyanarbitraryconstant.
+The three components are not independent evidence. The spectrogram and amplitude-spectrum cor-
+relations are highly correlated across call types (per-type correlations of 0.81–0.97), although at the level
+of individual trials the agreement is weaker and varies with distance (from 0.56 at short range to 0.99). A
+principal-component analysis of the three gives a first component explaining 73.5–85.2% of the variance
+with loadings of about 0.35, 0.35 and 0.30. Equal weighting therefore places two thirds of the weight on
+whatiseffectivelyonedimension. Wekeepequalweightsasthebaselinebecauseitistheleastassumption-
+laden choice, report the principal-component weights as an alternative, and treat the envelope weight as the
+sensitivityparameterthatmattersmost(Section 4.4 ).
+Table7givestherawmeansthatenterEquation( 5),andFigure 3showstheresultingcurves.
+Table7 Mean correlation with the 1 m reference recording, by distance, call type and metric (s = spectrogram, a =
+amplitude spectrum, e = envelope). Each value is a mean over the available trials of that distance;n varies
+from190to300.
+flat mod tv
+Distance(m) s a e s a e s a e
+4 0.908 0.923 0.650 0.872 0.876 0.675 0.824 0.825 0.626
+8 0.892 0.868 0.595 0.913 0.918 0.754 0.880 0.880 0.634
+16 0.905 0.918 0.657 0.841 0.844 0.656 0.789 0.790 0.515
+32 0.869 0.755 0.529 0.834 0.847 0.560 0.811 0.819 0.506
+64 0.733 0.712 0.343 0.842 0.860 0.599 0.846 0.849 0.562
+128 0.412 0.453 0.211 0.618 0.680 0.362 0.740 0.772 0.449
+256 0.166 0.192 0.170 0.250 0.278 0.223 0.318 0.371 0.139
+Figure3Compositefidelityagainstdistancewiththetwooperationalthresholds. Thecurvesarenotmonotoneatshort
+range: modulatedandtwo-voicefidelityrisefrom4to8m.
+Three patterns are visible before any model is fitted. Fidelity is nearly flat to 32 m for all three types.
+Itcollapsesbetween64and256m,withthetwo-voicecallretainingthemostat128m(0.654against0.553
+for modulated and 0.359 for flat). And the envelope correlation starts far below the other two (0.65 at 4 m)
+andcontributesthesteepestdecline,whichiswhyitbehavesasthestrictestofthethreefilters.
+4.2 Threeperformancemodelsandathresholdscheme
+Theproblemasksforaseparatedegradationmodelforeachcalltype. Wefitthreefamiliestotheseven
+distancemeans,becausewithsevenpointstheshapeofthecurveisnotidentifiedbythedataalone.
+Team#apmcm263XXXXX Page9of 24
+• Amonotoneinterpolation onthelog 2 distanceaxis,whichimposesonlythatfidelitydoesnotincrease
+withdistance. Thisistheprimarycurveandtheoneusedfortheradiireportedbelow.
+• A generalised additive modelFt(d) = β0 + st(d) + ε with a penalised spline, mirroring the official
+analysis code. The effective degrees of freedom are 2.93 (flat), 2.00 (mod) and 2.88 (tv); the value of
+exactly 2.00 for modulated means the smoother has collapsed to a linear trend, not that the true relation
+islinear.
+• TwoWeibull-typedecays,four-parameter F = b + (a − b)exp[−(d/λ)k]andthree-parameter( b = 0),
+fittedbyconstrainednonlinearleastsquares.
+Thethresholdschemeconvertsfidelityintoagradedclaimaboutrecognisability. Table 8statesthethree
+tiers. Theyareoperationaldefinitionschosentospantherangeareceivermightuse;thedatacannotlocatea
+perceptualboundary,andwedonotclaimthattheydo.
+Table8 Three-tierrecognitionscheme. Thetwofocalcriteriaareshowninbold.
+Tier τ Reading Role
+Potentialrecognition 0.5 thesignalisstilldistinguishablefromnoise focalcriterion1
+Intermediate 0.6 thepatternisrecoverablewitheffort reportedforcontinuity
+Reliablerecognition 0.7 thepatternisrecoverablewithouteffort focalcriterion2
+4.3 Effectivecommunicationrange
+Inverting the monotone curve gives the effective ranged∗(τ ) = {d : Ft(d) = τ }, computed by inter-
+polation and reported with a bootstrap interval over the available records. Table9 gives the six focal radii
+togetherwiththeintermediatetier.
+Table9 Effective range (m) by call type and criterion. Brackets: bootstrap interval over records; see the note on
+intervalwidthinthetext.
+Criterion flat mod tv
+Potential, τ = 0.5 84.7[83.1,86.4] 144.6[140.6,148.2] 169.7[168.6,170.9]
+Intermediate, τ = 0.6 62.6 109.2 141.3
+Reliable, τ = 0.7 35.4[32.6,37.9] 77.7[76.1,79.5] 79.2[76.0,82.5]
+Theseintervalsresampleindividualrecordsandassumeexchangeability,whichthedataviolate: the300
+rows form 30 blocks of ten, so a block bootstrap would widen them by a factor of about 2.5. The brackets
+shouldbereadaslowerbounds;themodel-familyrangebelowisthemorehonestsummary.
+Atthepotential-recognitioncriteriontheorderingisunambiguous: two-voicecallstravelroughlytwice
+asfarasflatcalls,andtheconfidenceintervalsdonotoverlap. Atthereliable-recognitioncriterionthetwo-
+voice advantage disappears: 79.2 m against 77.7 m for modulated, with overlapping intervals. This is not a
+contradictionbutachangeofquestion: astrictcriterionaskswhetherthefinestructuresurvives,andbythat
+standardthetwo-voicecallisnobetterthanthemodulatedone.
+The long-distance comparison makes the same point quantitatively. A trapezoidal average on the log-
+distance axis over 64–256 m gives 0.576 (tv), 0.528 (mod) and 0.372 (flat). At 128 m the values are 0.654,
+0.553 and 0.359, and at 256 m 0.276, 0.250 and 0.176. Two-voice calls lead at both of these distances, but
+modulatedcallsleadat64m(0.757against0.721), sothetwo-voiceadvantageisapropertyofthefarfield
+ratherthanofthewholerange;themarginovermodulatedshrinksfrom0.10at128mto0.03at256m.
+Team#apmcm263XXXXX Page10of 24
+4.4 Sensitivity: weights,thresholdsandmodelfamily
+Threedimensionsmovetheanswer,andtwoofthemmoveitmorethanthesamplingerrordoes.
+Table10 Effectiveranges(m)underfourfusionweightings,atthetwofocalthresholds.
+Threshold Weighting flat mod tv
+τ = 0.5 equal 84.7 144.6 169.7
+spectrogram0.5 90.8 148.8 175.0
+amplitudespectrum0.5 91.5 153.2 178.3
+envelope0.5 71.3 129.8 155.9
+τ = 0.7 equal 35.4 77.7 79.2
+spectrogram0.5 43.5 82.8 99.9
+amplitudespectrum0.5 38.4 85.2 106.2
+envelope0.5 25.5 66.8 12.1
+The envelope row atτ = 0 .7 is the single most consequential number in Problem 2. Putting half the
+weight on the envelope correlation cuts the two-voice radius from 79 m to 12 m and reverses the ranking,
+because the two-voice envelope correlation at 256 m is the lowest of the three (0.139 against 0.170 for flat
+and0.223formodulated),eventhoughitsspectrogramcorrelationisthehighest. Theclaim“two-voicecalls
+travelfurthest”isthereforetrueforthespectralmetrics,falsefortheenvelope,andtrueoftheequal-weight
+composite —astatementaboutmetric-dependencethatwecarryintoSection 6.
+Thethirddimensionismodelfamily. Table 11comparesthethreefittedfamiliesbyleave-one-distance-
+outRMSE.
+Table11 Leave-one-distance-outRMSEbymodelfamily. Lowerisbetter.
+Model flat mod tv
+DistanceGAM 0.1232 0.0489 0.1215
+Four-parameterWeibull 0.0327 0.0603 0.1164
+Three-parameterWeibull 0.0457 0.0563 0.1163
+Converting each fitted model into effective distances gives a different picture at each tier. Atτ = 0 .5
+the GAM returns 88.3, 151.8 and 182.1 m for flat, modulated and two-voice; the three-parameter Weibull
+returns 89.7, 151.8 and 188.3 m; the four-parameter Weibull returns 86.6, 146.0 and 144.9 m. Atτ = 0 .7
+the corresponding values are 34.0, 64.3 and 89.2 m (GAM) and 35.9, 76.6 and 101.3 m (three-parameter
+Weibull).
+Thefour-parameterWeibullputsmodulated(146.0m)marginallyaheadoftwo-voice(144.9m),whereas
+the GAM, the three-parameter Weibull and the monotone interpolation all put two-voice ahead. The four-
+parameterfitalsodrivesitsshapeparametertotheimposedupperbound( k = 10)anditsasymptoticvalueto
+theobserved256mmean,whichisasymptomofover-parameterisationratherthanevidenceofasteepcliff.
+WethereforetreattheWeibullfitsasmodel-familysensitivity,notasareplacementfortheprimarycurve.
+4.5 Hand-offtoProblem4
+Problem 4 needs the fidelity surface on the same distance grid as the playback design. We pass on
+Ft(d) at 4, 8, 16, 32, 64, 128 and 256 m from the equal-weight composite, together with two statements
+Team#apmcm263XXXXX Page11of 24
+that constrain how it may be used: the values at 4–32 m are nearly flat and ordered differently at different
+distances(flatleadsat16m,modulatedat64m),sonosingleorderingholdsatshortrange;andthetwo-voice
+advantageatlongrangeisapropertyofthespectralmetrics,notoftheenvelope.
+5. Problem3: behaviouralresponsetoplayback
+5.1 Overallresponse: thepairedcomparison
+Table12reportstheresponseratesforthefouroutcomes. Naturalcallsproducearesponsein64.8%of
+trials and controls in 12.9%. The gap is not uniform across behaviours: it is smallest for heads-up (39.6%
+versus9.4%)andlargestforapproach,wherenocontroltrialproducedasingleapproach(16.5%versus0%).
+Table12 Responseratesbyoutcomeandstimulus(n=139pergroup),withWilson95%confidenceintervals.
+Outcome Call n(%) 95%CI Control n(%) 95%CI
+Anyresponse 90(64.8) 56.4–72.4 18(12.9) 8.4–19.5
+Heads-up 55(39.6) 31.8–47.9 13(9.4) 5.6–15.4
+Vocalisation 76(54.7) 46.4–62.8 5(3.6) 1.6–8.2
+Approach 23(16.5) 11.3–23.6 0(0.0) 0.0–2.7
+Becausethedesignispaired,thecorrecttestcomparesthediscordantpairs. Table 13givestheMcNemar
+counts. Foranyresponse,74pairsfavourthecalland2favourthecontrol,givinganoddsratioof37.0with
+anexact95%confidenceintervalof9.9to311.
+Table13 PairedMcNemartests. b: callresponds,controldoesnot; c: thereverse.
+Outcome b c OR 95%CI Exact p
+Anyresponse 74 2 37.0 9.9–311 < 0.001
+Heads-up 45 3 15.0 4.8–75.5 < 0.001
+Vocalisation 73 2 36.5 9.7–307 < 0.001
+Approach 23 0 ∞ ≥ 5.7 < 0.001
+Tworobustnesschecksqualifythisresult. First,only49ofthe139pairsshareadistance. Restrictingto
+thosepairslowerstheoddsratioto13.5( p < 0.001),whichisstilllargebutshowsthatpartoftheapparent
+effectinthefullsamplecomesfromthecalltrialshavingbeenplayed,onaverage,slightlycloser. Wereport
+37.0 as the design-based estimate and 13.5 as the distance-matched one; both appear in the abstract of the
+analysisandneitherchangestheconclusion. Second,thepooled(unpaired)oddsratiois12.4—closetothe
+matched subset (13.5) but for the wrong reason, since it ignores the matching entirely. We use the pooled
+valuenowhereexceptasanillustrationofhowmuchthedesignmatters(Figure 4showstheratesthatunderlie
+thesecomparisons).
+5.2 Responseratesbyfactorlevel
+Before fitting a model it is worth seeing the raw structure. Table14 cross-tabulates response against
+eachfactorwithinthecalltrialsonly,sothatcallandcontrolarenevermixed.
+Threefeaturesofthistabledrivethemodellingchoices. Thecontextcontrastisdramaticintherawdata
+(94.7% in searching versus about 53% otherwise) but the searching cell contains almost only small groups,
+Team#apmcm263XXXXX Page12of 24
+Figure4Response rates by behaviour with Wilson 95% confidence intervals. The approach outcome has no control
+responsesatall.
+Table14 Responseratebylevelofeachfactor,calltrialsonly(n=139),withWilson95%confidenceintervals.
+Factor Level n Responses Rate%[95%CI]
+Context after 36 19 52.8[37.0,68.0]
+commuting 65 35 53.8[41.9,65.4]
+searching 38 36 94.7[82.7,98.5]
+Calltype flat 48 29 60.4[46.3,73.0]
+mod 33 21 63.6[46.6,77.8]
+tv 58 40 69.0[56.2,79.4]
+Distance 5–30m 13 11 84.6[57.8,95.7]
+31–60m 49 31 63.3[49.3,75.3]
+61–100m 62 36 58.1[45.7,69.5]
+101–150m 10 7 70.0[39.7,89.2]
+151–200m 5 5 100.0[56.6,100.0]
+Groupsize 1–3 39 35 89.7[76.4,95.9]
+4–8 34 23 67.6[50.8,80.9]
+9–15 32 21 65.6[48.3,79.6]
+16–40 34 11 32.4[19.1,49.2]
+so it cannot be read as a context effect. Distance is non-monotone: the 101–150 m and 151–200 m bands
+havehigherratesthanthe61–100mband,buttheycontain10and5trialsrespectively,andthe100%cellis
+five trials. Group size is the only factor with a clean monotone gradient across all four bands. This is why
+themultivariablemodelofSection 5.3 isnecessaryandwhytherawtableisnotsufficient.
+5.3 Fourfactorswithinoneframework
+Theproblemasksforcontext,calltype,distanceandgroupsizetobeexaminedinacommonmodel. We
+fitageneralisedestimatingequationwithalogitlink,anexchangeableworkingcorrelationwithinexperiment,
+andthefourfactorsasadditiveterms:
+logit P(Rij = 1) = β0 + βCT + βC + βDlog dij + βN Nij, (6)
+where iindexestheexperimentand j therowwithinit. Themodelusesall278rowsandreturnspopulation-
+averagedoddsratios;Table 15givestheestimatesandFigure 5displaysthem.
+Team#apmcm263XXXXX Page13of 24
+Table15 GEEestimatesforanyresponse(n=278,139clusters). OR:oddsratio.
+Term OR 95%CI p
+flatvscontrol 13.75 6.58–28.73 < 0.001
+modvscontrol 16.28 6.39–41.47 < 0.001
+tvvscontrol 22.38 9.47–52.89 < 0.001
+logdistance(per e-fold) 0.491 0.291–0.829 0.008
+Groupsize(perbird) 0.939 0.899–0.981 0.0045
+Context: commutingvsafter 0.834 0.344–2.023 0.688
+Context: searchingvsafter 1.875 0.688–5.111 0.219
+Figure5AdjustedoddsratiosfromEquation (6). Filledmarkersindicate p < 0.05;openmarkersarenotsignificant.
+Threereadingsmatter. First,allthreecalltypesdifferstronglyfromthecontrol,andthepointestimates
+increase from flat (13.8) through modulated (16.3) to two-voice (22.4); the confidence intervals overlap, so
+thisorderingissuggestiveratherthanestablished. Second,responsefallswithdistance: each e-foldincrease
+indistancemultipliestheoddsby0.49,soabirdat140mhasroughlyhalftheoddsofrespondingcompared
+withoneat50m. Third,andcounter-intuitively,responsefallswithgroupsize: eachadditionalbirdmultiplies
+theoddsby0.94,soagroupof20hasabouthalftheoddsofagroupof8.
+Contextisnotsignificantafteradjustment. Thisisunsurprisingoncetheconfoundisseen: themedian
+groupsizeis2inthesearchingcontextand15incommuting,sotherawcontrastbetweencontextsislargely
+a contrast between small and large groups. We therefore report the context coefficients but do not interpret
+them, and we treat group size as the substantive variable. This is an association, not a causal effect: large
+groups may respond less because of dilution of individual attention, or because an observer is less likely to
+detecttheresponseofanyparticularbirdinalargegroup. Thedatacannotseparatethesemechanisms.
+5.4 Theeightresponsecombinations
+The three behaviours generate eight combinations. Table16and Figure6show their distribution. The
+dominantpatternunderplaybackisvocalisation,aloneorcombinedwithheads-up;undercontrol,87.1%of
+trialsfallintheno-responsecellandtheremainingcellsarealmostentirelyheads-uponly.
+Testing whether playback changes the distribution requires a paired test, because the two distributions
+comefromthesame139experiments. AStuart–Maxwelltestonthe 8 × 8pairedtablegives W = 72.9on7
+degreesoffreedom( p < 0.001); apermutationtestthatswapscallandcontrollabelswithineachpair5000
+timesgives p = 0.0002. Thepermutationvalueisthemoreconservativeofthetwoandistheonewequote,
+becausetheasymptoticStuart–Maxwellstatisticissensitivetothemanystructurallyemptycells.
+Whether call type shifts the probability of aspecific combination is a different question, and here the
+dataarethin. Acontingencytestofcalltypebycombinationamongcalltrialsgives p = 0.137,with58%of
+expectedcellcountsbelowfive. Wereportthisasadirectionalobservation—two-voicecallsproducemore
+Team#apmcm263XXXXX Page14of 24
+Table16 Response-combinationshares. H=heads-up,V=vocalisation,A=approach.
+Code Combination Call(%) Control(%)
+000 none 49(35.3) 121(87.1)
+100 Honly 10(7.2) 13(9.4)
+010 Vonly 29(20.9) 5(3.6)
+001 Aonly 1(0.7) 0(0.0)
+110 HandV 28(20.1) 0(0.0)
+101 HandA 3(2.2) 0(0.0)
+011 VandA 5(3.6) 0(0.0)
+111 H,VandA 14(10.1) 0(0.0)
+Figure6Shareoftrialsineachresponsecombination.
+approachbehaviourandlessvocal-onlybehaviourthanflatcalls—andexplicitlyasapowerlimitation,not
+asevidenceofequivalence.
+5.5 Timetoresponse
+Definetheresponsetimeastheearliestofthethreelatencies, T =min(TH, TV , TA). Atrialinwhichno
+behaviouroccursisright-censoredattheobservationwindow W = 60 s. Ofthe108respondingtrials,nine
+havea latency of zero; these are immediate reactions recorded at the resolutionof the observation protocol,
+and we exclude them from the latency model while reporting them separately, because a point mass at zero
+isnotcompatiblewithacontinuouslog-normallikelihood.
+The model is two-part. The first part is the response probability from Equation (6). The second part is
+alog-normalaccelerated-failure-timemodelfittedtotheresponderswithexperiment-levelclustering:
+log Ti = β0 + βCT + βC + βDlog di + βN Ni + εi, ε i ∼ N (0, σ2). (7)
+Coefficientsarereportedastimemultipliers,exp (β): avalueaboveonemeansalongertimetorespond.
+Only distance matters. Eache-fold increase in distance lengthens the expected time to response by a
+factorof1.27(95%CI1.08–1.48, p = 0.004). Calltypeandgroupsizedonotaffectlatencyonceabirdhas
+decided to respond, which is consistent with the idea that they act on the decision to respond rather than on
+thespeedoftheresponse.
+Two summaries must be reported together, because they answer different questions. Theconditional
+median latency — the median among birds that respond — is about 2 s for heads-up, 3.1 s for vocalisation
+and8sforapproach, withanoverallfirst-responsemedianof2s(IQR1–4s). The unconditionalrestricted
+meansurvivaltimeRMST (60) =
+∫ 60
+0 S(t) dtkeepsthenon-respondersinthedenominatorandanswersthe
+manager’squestion: afterasingleplayback,howmuchresponsetimeshouldbeexpectedonaverage? RMST
+Team#apmcm263XXXXX Page15of 24
+Table17 Two-part log-normal AFT model for time to first response among responders (n = 99, all events observed
+afterexcludingninezerolatencies).
+Term Timemultiplierexp (β) 95%CI p
+flatvstwo-voice(reference) 1.066 0.63–1.80 0.811
+modvstwo-voice 0.970 0.58–1.63 0.909
+logdistance(per e-fold) 1.265 1.08–1.48 0.004
+Groupsize(perbird) 1.000 0.98–1.02 0.969
+Context: commutingvsafter 0.810 0.56–1.17 0.259
+Context: searchingvsafter 0.735 0.49–1.10 0.139
+σ (log-scale) 0.754
+isalwaysthelargerofthetwonumbersandcannotbesmallerthantheconditionalmedianmultipliedbythe
+responseprobability.
+Figure7showstheKaplan–Meiercurvesbycalltype. Thecurvesseparatemainlyintheirheightrather
+than their slope: two-voice calls leave fewer birds unanswered at every time point, but the birds that do
+answertakeslightlylonger. Thisisexactlythepatternthatasingle“meanlatency”wouldhide,anditiswhy
+theconditionalmedianandtheRMSTarebothreported.
+Figure7Kaplan–Meiercurvesoftimetofirstresponsebycalltype,withnon-responderscensoredat60s.
+5.6 Representativenumericalpredictions
+Table18givestherequirednumericaltableforarepresentativegroupofeightpenguinsinthecommuting
+context, at 50, 100 and 150 m. Every cell is a model prediction from Equations (6) and (7); none is a raw
+average. The response probability falls by about 12 percentage points per 50 m of additional distance, and
+the ordering of call types by response probability (two-voice> modulated > flat) is stable across the three
+distances.
+The table contains an apparent paradox worth pointing out. Two-voice calls have the highest response
+probabilityateverydistancebutalsothelongestconditionalmedianlatency. Thereasonisthattheconditional
+medianiscomputedamongresponders,whiletheresponseprobabilitydetermineshowmanyrespondersthere
+are. OncebotharecombinedintotheRMST,two-voicecallsproducethe smallestexpectedwaitingtime(18.2
+s at 50 m versus 23.5 s for flat), because more birds respond early enough to matter. Reporting only one of
+thethreecolumnswouldreversetheapparentconclusion.
+Team#apmcm263XXXXX Page16of 24
+Table18 Predicted response probability, conditional median latency and restricted mean survival time. Conditions:
+N = 8,commutingcontext.
+Calltype Distance(m) P (response) Medianlatency(s) RMST (60)(s)
+flat 50 0.638 2.16[1.53,3.05] 23.5
+flat 100 0.519 2.54[1.75,3.70] 30.6
+flat 150 0.447 2.80[1.87,4.19] 34.8
+mod 50 0.676 1.97[1.35,2.86] 21.2
+mod 100 0.561 2.32[1.56,3.43] 28.1
+mod 150 0.489 2.55[1.67,3.87] 32.3
+tv 50 0.742 2.75[2.07,3.63] 18.2
+tv 100 0.637 3.23[2.41,4.34] 24.5
+tv 150 0.568 3.55[2.58,4.90] 28.6
+5.7 Noresponseisnotnoperception
+The problem states that non-response must be treated as no response but must not be read as evidence
+that the stimulus was not perceived. We formalise the distinction by decomposing the response probability
+intoaperceptiontermandawillingnessterm:
+P(response) = q(d) r(d), (8)
+P(notperceived ) = 1 − q(d), (9)
+P(perceivedbutnoresponse ) = q(d)
+(
+1 − r(d)
+)
+, (10)
+where q(d)istheprobabilitythatthecallisrecognisedatdistance dand r(d)istheprobabilityofresponding
+conditionalonrecognition.
+Thedecompositionisusefulbutnotidentifiablefromtheplaybackdataalone: foranyobservedresponse
+probability one can trade a lowerq against a higherr. We therefore takeq from the propagation data, as an
+externalinput,andreporttheresultasaframeworkratherthanasanestimate. Twostatementsfollow.
+First, q(d) = 1 is a hard upper bound on perception. Under that bound, at 100 m the flat call leaves
+48.1% of trials in the “perceived but did not respond” category and no trial in the “not perceived” category.
+Second,thepropagation-derivedfidelityis notaperceptionprobability: at100mthecompositefidelityofthe
+flat call is about 0.44, which is below the observed response probability of 0.52. The two quantities live on
+differentscales,andequatingthemwouldimplyaresponseprobabilityexceedingtheperceptionprobability,
+which is impossible. We therefore useF (d) only as a monotone index of recognition difficulty and report
+q = 1 astheupperbound,with q ∈ [0.5, 1]asasensitivitygrid.
+Whatthedatadosupportisthequalitativestatement,repeatedinSection 6: non-responseisamixtureof
+twomechanismsthattheexperimentcannotseparate,andanyconservationrulethattreatssilenceasabsence
+ofperceptionwillunderestimatethedistanceatwhichpenguinsarestillaffectedbynoise.
+6. Problem4: communicationeffectivenessandconservation
+6.1 Whyaproduct,notaweightedsum
+The problem asks for an index that integrates signal fidelity, response-combination probabilities and
+context,withanexplicitfunctionalformandanecologicalinterpretationofitsweights. WedefinetheCom-
+municationEffectivenessIndexas
+CEI(d | c, t) = Ft(d) × Precruit(d | c, t) (11)
+Team#apmcm263XXXXX Page17of 24
+where Ft(d) is the composite fidelity of call typet at distanced from Section4, andPrecruit(d | c, t) is the
+probabilitythatabirdapproachesorvocalises,estimatedfromtheplaybackmodelofSection 5forcontext c.
+Themultiplicativeformisamodellingdecisionwithabiologicaljustification. Aweightedsum w1F +
+w2P allowscompensation: asignalthatcannotbeheardatall( F = 0)butisplayedinacontextwherebirds
+areeagertorespond( P = 1)wouldscorethesameasanaudiblesignalinanindifferentcontext. Ecologically
+thesearenotequivalent,becausethesecondcasestilltransmitsinformationwhilethefirsttransmitsnothing.
+Multiplicationencodestwonecessaryconditions: ifthesignalisnotaudibleitcannotrecruit,andifthebird
+isnotwillingitwillnotrecruit,regardlessofaudibility. Thecostofthischoiceisthat F and P arecorrelated
+(bothdeclinewithdistance),sotheindexshouldbereadasastructuraldecomposition,notasacausalproduct.
+6.2 Componentsandtheecologicalmeaningoftheweights
+Thefidelitytermisitselfaweightedaverageofthreecorrelations,
+Ft(d) = wspecrspec,t(d) + wampramp,t(d) + wenvrenv,t(d),
+∑
+m
+wm = 1. (12)
+Each component measures a different kind of redundancy, and the weights are therefore interpreted as
+hypothesesaboutwhichkindofredundancycarriesrecognition.
+Table19 Componentsoftheindexandtheirecologicalinterpretation.
+Component Whatitpreserves Ecologicalreading Weight
+rspec time–frequencystructure identityofthecaller 1/3(0.35underPCA)
+ramp spectralenvelope timbreandbodysize 1/3(0.35underPCA)
+renv temporalfluctuation rhythmandpulsepattern 1/3(0.30underPCA)
+Precruit approachorvocalisation willingnesstojoin multiplier,notaweight
+The equal weights are the neutral choice, but they are not innocent: the spectrogram and amplitude-
+spectrum correlations are strongly correlated across call types (r = 0 .81–0.97), so equal weighting places
+two thirds of the weight on what is effectively one dimension. The first principal component of the three
+correlationsexplains73.5–85.2%oftheirvariance,withloadingsofapproximately0.35,0.35and0.30;thisis
+thealternativewereportalongsidetheequal-weightscheme. Theenvelopecorrelationistheonlycomponent
+thatissubstantiallyindependentoftheothertwo,anditisalsothecomponentthatstartslowest(0.65at4m)
+andcollapsesfastest. Itthereforeactsasthestrictestofthethreefilters,whichiswhyitdeservesweighteven
+thoughitissmallinmagnitude.
+Contextentersthrough Precruit,becausetheplaybackmodelalreadyconditionsoncontext. Multiplying
+byaseparatecontextfactorwouldcountittwice;wedonotdoso.
+6.3 Effectivecommunicationradius
+Twocalibrationrulesaredefensible,andwereportboth.
+• Behaviour-limited(primary). κ = 0 .5CEI(50m), thatis, thedistanceatwhichcommunicationeffec-
+tiveness has fallen to half of its value at a distance where every call type is still fully audible. This rule
+adaptstotheabsoluteleveloftheindexandistheoneweuseformanagementadvice.
+• Signal-limited (reference). F (d) = τ, that is, the distance at which the signal itself falls below a
+recognition threshold. This quantity ignores behaviour and is reported only for comparison; it is not
+thequantitytheproblemasksfor.
+Team#apmcm263XXXXX Page18of 24
+Table20 Effective radii (m). Behaviour-limited radii useκ = 0 .5CEI(50m); signal-limited radii useF (d) = 0 .5.
+Brackets: block-bootstrap95%interval.
+Criterion flat mod tv
+Behaviour-limited,empiricalcurve 136.6[131.4,143.0] 174.8[167.3,181.1] 203.4[198.2,209.2]
+Behaviour-limited,logisticfit 135.7 175.9 157.8
+AbsoluteCEI = 0.20,empirical 115.7[112.3,118.7] 158.7[149.5,167.5] 215.6[211.0,220.6]
+Signal-limited F = 0.5 84.7[83.1,86.4] 144.6[140.6,148.2] 169.7[168.6,170.9]
+Thebehaviour-limitedradiusislargerthanthesignal-limitedoneforeverycalltype,whichisexpected:
+abirdcanrespondtoapartiallydegradedsignal, sothebehaviouralboundaryliesbeyondthephysicalone.
+Thegapislargestforflatcalls(137versus85m)andsmallestfortwo-voicecalls(203versus170m).
+Themodel-familycomparisonmattersmorethantheconfidenceintervals. Fortwo-voicecallstheem-
+piricalcurvegives203mbutalogisticfitgives158m,adifferenceof45mthatdwarfsthebootstrapinterval
+of ±5m. The reason is visible in Figure3: the raw mean fidelity of the two-voice call is non-monotone (it
+rises from 8 to 64 m), so a monotone parametric curve must cut through the plateau and cross the threshold
+earlier. We therefore quote the two-voice radius as arange of 158–203 m rather than as a point estimate.
+Figure8showstheindexitselfwithbootstrapbands.
+Figure8Communicationeffectivenessindexagainstdistance,withblock-bootstrap95%bands. Theindexisnotmono-
+tonebelow16mbecausebothfidelityandrecruitmentareestimatedwithnoisethere.
+6.4 Expectednumberofresponders
+Thesecondoutput theproblempermits istheexpected numberofresponding individuals. Let p(n)be
+the empirical distribution of group size (139 experiments; median 8, interquartile range 3–15, mean 10.75,
+maximum40). Then
+E[Nresp | d] = ρ
+∑
+n
+p(n) n P(any | n, d), (13)
+where ρ is the fraction of individuals in a responding group that actually participate. The data contain no
+individualmarks,so ρisnotidentifiableandistreatedasasensitivityparameterratherthanestimated.
+Because ρenters linearly it scales every entry of Table21without changing the ordering of call types.
+Sweeping it over the full range requested by the problem, from 0.1 to 1.0, gives at 100 m the triplets (0.39,
+0.43, 0.50) atρ = 0 .1, (1.93, 2.13, 2.51) atρ = 0 .5and (3.87, 4.26, 5.01) atρ = 1. The ratio between call
+types is invariant by construction, which is the point: the one parameter we cannot estimate cannot explain
+awaythedifferencebetweenthecalltypes.
+Team#apmcm263XXXXX Page19of 24
+Table21 Expectednumberofrespondersbydistanceandcalltype,for ρ = 1 and ρ = 0.5.
+ρ = 1 ρ = 0.5
+Distance(m) flat mod tv flat mod tv
+4 8.78 9.02 9.41 4.39 4.51 4.71
+50 5.03 5.44 6.20 2.51 2.72 3.10
+100 3.87 4.26 5.01 1.93 2.13 2.51
+150 3.24 3.60 4.33 1.62 1.80 2.16
+256 2.50 2.81 3.47 1.25 1.41 1.73
+6.5 Scenariosandsensitivity
+Table 22 and Figure9 report seven scenarios. Two are taken directly from the problem’s examples
+(threshold0.5to0.6and0.7;correlationsreducedby5to20percentagepoints);theothersrepresenta3dB
+noiseincrease,adeteriorationofseastateandapurerecruitmentpenalty.
+Table22 Behaviour-limitedradius(m)undersevenscenarios.
+Scenario flat mod tv
+Baseline 136.6 174.8 203.4
+Recognitionthreshold0.6 102.4 141.1 170.8
+Recognitionthreshold0.7 77.8 109.1 143.3
+Correlations −5percentagepoints 128.3 166.8 196.2
+Correlations −20percentagepoints 107.1 140.3 171.0
+Noise +3dB(fidelity −0.10) 102.4 141.1 170.8
+Seastate(recruitment ×0.8) 107.1 140.3 171.0
+Figure9Behaviour-limitedradiiunderthesevenscenariosofTable 22.
+Three results stand out. First, the threshold is the most consequential single choice: moving from 0.5
+to 0.7 shortens the two-voice radius from 203 to 143 m, a 30% reduction. Second, the ranking of call types
+is stable across all seven scenarios — two-voice remains first and flat last — with one important exception
+discussed below. Third, the noise scenario and the threshold 0.6 scenario produce identical radii, because
+both were implemented as a shift of−0.10 in fidelity; this is a limitation of the scenario design and not a
+coincidence in the data. A finer noise model would require an explicit signal-to-noise calculation that the
+supplieddatadonotsupport.
+Team#apmcm263XXXXX Page20of 24
+The exception is the envelope weight. If the envelope correlation is given weight 0.5 instead of one
+third,thetwo-voiceradiusat τ = 0.7collapsesto12.1mwhilethemodulatedradiusremainsat66.8m. The
+reason is that the two-voice envelope correlation is the lowest of the three call types at 256 m (0.139), even
+thoughitsspectrogramcorrelationisthehighest. Thestatement“two-voicecallstravelfurthest”istherefore
+true for the spectral metrics and false for the envelope metric, and the equal-weight index sits between the
+two. This is the single largest structural uncertainty in the analysis, and it is why Section7 reports a range
+ratherthananumber.
+6.6 Conservationrecommendations
+Theindextranslatesintofourconcreterecommendationsandonecaveat.
+1. A200mnoise-managementbufferaroundforaginghotspots. Thebehaviour-limitedhalf-effectiveness
+radius of the two-voice call is 203 m on the empirical curve and 158 m under a logistic fit. A 200 m
+buffer covers the empirical estimate; a precautionary manager who prefers the conservative estimate
+would choose 160 m. We recommend 200 m as the primary figure and state the 160 m alternative
+explicitly.
+2. A 3 dB limit on vessel noise in the 0.5–2 kHz band.The first fundamental of all three call types lies
+between 221 and 334 Hz, and the 75th percentile of the spectral energy lies near 1.1 kHz, so the 0.5–2
+kHzoctavebandcarriesmostofthesignalenergyaswellasmostoftheenginenoise. A3dBincrease
+inthatbandshortenstheeffectiveradiusto102–171m(Table 22).
+3. Seasonalanddiurnaltiming. Theplaybackdatawerecollectedinasingleseasonanddonotidentifya
+dielpattern;wethereforerecommendthatanyrestrictionbeevaluatedagainstamonitoringseriesbefore
+beingmadepermanent.
+4. Monitoringmetric. Thespectrogramcorrelationoftwo-voicecallsat128m(0.740)isthemostsensitive
+of the available indicators to long-range change, and it is the one we recommend for tracking. The
+envelopecorrelationshouldnotbeusedastheprimaryindicator,becauseitisboththemostvariableand
+theleastfavourabletothetwo-voicecall.
+The caveat is that all of these numbers come from a single site, a single season and 139 paired trials.
+Theyareprecautionaryrecommendations,notcausalguarantees: abufferderivedfromthisindexisexpected
+topreservethe opportunityforacousticcontact,nottoguaranteethatrecruitmentsucceeds.
+7. Uncertainty,robustnessandlimitations
+7.1 Fourlayersofuncertainty
+The intervals reported in Sections5 and 6 are the narrowest of the four layers of uncertainty that the
+analysiscontains. Reportingthemalonewouldgiveafalsesenseofprecision.
+Theorderingisinstructive: thesamplinglayer,theonlyonethatconventionalstatisticsreports,issmaller
+thantheothersbyanorderofmagnitude. Apaperthatreported 203.4±5mandstoppedwouldbetechnically
+correctandpracticallymisleading.
+7.2 Whatwouldchangetheconclusions
+Threestatementssurviveeverysensitivityanalysisandthreedonot.
+Robust. (i)Naturalcallselicitfarmoreresponsesthancontrols,byafactorbetween13and37depend-
+ing on the matching used. (ii) Response probability declines with distance and with group size. (iii) The
+distributionofresponsecombinationsdiffersbetweencallandcontrol.
+Team#apmcm263XXXXX Page21of 24
+Table23 Fourlayersofuncertainty,theirtypicalmagnitude,andhowtheywerehandled.
+Layer Magnitude Treatment
+Sampling(blocks) two-voice radius ±5 m by block
+bootstrap
+blockbootstrapover30blocks,notrows
+Modelfamily two-voice radius 158–203 m (logis-
+ticvsempirical)
+reporttherange,donotchoose
+Threshold and
+weights
+radius 203→143 m whenτ moves
+0.5 →0.7;12–67munderenvelope
+weight0.5
+fullsensitivitytable,Section 6.5
+Definition of out-
+comes
+any response (all 278 rows) 108→
+112acrossS1–S3
+definitionalsensitivity,Table 2
+Fragile. (i)Theorderingofcalltypesatthe0.5thresholdismodel-dependent: afour-parameterWeibull
+placesmodulatedmarginallyaheadoftwo-voice,whiletheempiricalcurve,theGAMandthethree-parameter
+Weibull place two-voice ahead. (ii) The claim that two-voice calls are most robust at long range holds for
+the spectrogram and amplitude-spectrum metrics and reverses for the envelope metric at 256 m. (iii) The
+apparent effect of context disappears after adjustment for group size, and the data cannot say whether the
+remainingassociationwithgroupsizeisbehaviouralorobservational.
+7.3 Limitations
+Theobservationwindowisnotrecorded(L1). Weassume W = 60 sbecauseitistheupperboundof
+thedurationfieldandexceedsthelargestobservedlatency; thesensitivityover48,90and120sboundsthe
+effect,andifthetruewindowwereshortersomenon-responderswouldbemisclassified. Ninezerolatencies
+are excluded from the latency model (L2); they are immediate responses at the resolution of the protocol
+andwouldformapointmassthatacontinuouslikelihoodcannotaccommodate. Playbackandpropagation
+trialscannotbelinked(L3) ,becausenorecordingidentifierconnectsthem,so q(d)inEquation( 8)mustbe
+importedratherthanestimated. Dateisconfoundedwithcalltype(L4) : theassociationisstrong(Cramér’s
+V = 0.528),andadjustingfordateraisesthemodulatedandtwo-voiceoddsratiosbyafactoroftwotothree
+while widening the intervals to non-significance, so we keep the unadjusted model as primary and report
+thedirectionasacaveat. Thepropagationdatahaveasmalleffectivesample(L5) : thirtyblockssupport
+about 46 effective observations per distance, which the block bootstrap reflects but cannot enlarge. Finally,
+all conclusions are conditional on a single site and a single season (L6)and should not be extrapolated
+withoutre-estimation. Recruitmentisextrapolatedbeyondtheplaybackrange(L7) : playbackdistances
+stopat200m,whereastheCEIcurveisevaluatedto256m,sothetwo-voiceradiusof203msitsattheedge
+oftheobservedrangeandshouldbereadasanupperboundofabout200m. TheCEIbandsreflectfidelity
+sampling only (L8): the block bootstrap resamples the 30 propagation blocks but does not propagate the
+uncertaintyintheGEEcoefficientsfor Precruit,sothebandsinFigure 8understatethetotaluncertainty.
+7.4 Strengthsandweaknessesofthemodel
+The strength of the approach is that it uses the design the data actually have: the pairing is exploited
+ratherthandiscarded,censoringismodelledratherthandeleted,theblockstructureofthepropagationdatais
+respectedintheCEIintervalsofSection 6,andtheindexisbuiltfromtwoseparatelyestimatedcomponents
+whoseprovenanceistraceable.
+The weakness is that the two components are measured on different scales. Fidelity is a correlation
+between waveforms, recruitment is a probability of behaviour, and their product is dimensionless but not
+Team#apmcm263XXXXX Page22of 24
+calibrated to any ecological outcome. The index orders distances and call types correctly; it does not tell
+us how many calories a bird saves, or how many recruits a colony needs. Closing that gap would require a
+fitness-linkedexperimentthatthepresentdatacannotsupply.
+8. Conclusions
+8.1 Answerstothefourquestions
+What distinguishes the three call types?They differ along the frequency axis, not in duration or
+bandwidth. Peak frequency separates the groups after correction (H = 12 .28, p = 0 .013), and the median
+first fundamental decreases from flat (298 Hz) through modulated (287 Hz) to two-voice (274.5 Hz). The
+two-voicecalladditionallycarriesasecondfundamental,whichisastructuralfeatureratherthanacontinuous
+measurement. Aclassifierusingonlythesharedcontinuousfeaturesreachesamacro- F1 of0.458;admitting
+the structural indicators raises it to 0.952, but that gain reflects the definition of the call types, not a better
+acousticdescription.
+Howfardoesthesignaltravel? Fidelityisnearlyconstantto32mandcollapsesbetween64and256m.
+Attheoperationalthreshold τ = 0.5theeffectiverangesare84.7m(flat),144.6m(modulated)and169.7m
+(two-voice). Theorderingisrobustacrossthresholdsandacrossmostweightings,butnotunderanenvelope-
+heavyweighting—at τ = 0.7withweight0.5ontheenvelopecorrelationthetwo-voiceradiuscollapsesto
+12.1m—noracrossmodelfamilies: at τ = 0 .5afour-parameterWeibullreversesthemodulatedandtwo-
+voice order. The three correlations are not independent evidence; the spectrogram and amplitude-spectrum
+metricsarestronglycorrelated(per-type r = 0.81–0.97).
+Do penguins respond, and to what?Yes, strongly, and the paired design is what makes this visible:
+64.8% against 12.9%, McNemar OR 37.0 (95% CI 9.9–311). Response declines with distance (OR 0.49
+per e-fold) and with group size (OR 0.94 per bird), and the three call types differ from control (OR 13.7–
+22.4) but not clearly from one another. The distribution of the eight response combinations changes under
+playback (p = 0 .0002); whether call type shifts the probability of a specific combination is not established
+(p = 0.137,58%ofexpectedcountsbelowfive). Timetofirstresponsehasaconditionalmedianofabout2
+sandlengthensbyafactorof1.27per e-foldofdistance.
+Whatisthecommunication-effectiverange? WithCEI (d) = F (d) × Precruit(d),thebehaviour-limited
+half-effectiveness radii are 137 m (flat), 175 m (modulated) and 203 m (two-voice) on the empirical curve,
+with the two-voice value falling to 158 m under a logistic fit. Recruitment probability itself declines only
+weakly with distance (OR 0.87 pere-fold, p = 0 .59), so the radius is driven mainly by fidelity rather than
+by a behavioural gradient. If a 3 dB increase were equivalent to the assumed 0.10 drop in fidelity, the radii
+wouldfallto102,141and171m. Wetranslatetheseintoaprecautionary200mbufferwitha3dBlimitin
+the0.5–2kHzband.
+8.2 Futurework
+Three extensions would materially improve the conclusions. First, recording the observation window
+explicitlywouldturn W = 60 sfromanassumptionintoameasurement. Second, markingindividualbirds
+would makeρidentifiable and would separate group-level from individual-level response. Third, an exper-
+iment that links a playback trial to a propagation measurement of the same call would make the perception
+term q(d)estimableratherthanimported,andwouldclosethelargestgapinthepresentanalysis.
+9. References
+[1] Pichegru,L.,etal.(2012).Behaviouralinertiaplacesatopmarinepredatoratriskfromenvironmentalchange. Marine Biology,159: 1191–1200.
+[2] Favaro,L.,etal.(2016).VocalindividualitycuesintheAfricanpenguin( Spheniscus demersus). Bioacoustics,25(2): 155–171.
+Team#apmcm263XXXXX Page23of 24
+[3] Thiebault,A.,etal.(2019).Seabirdacousticcommunicationatsea: anewperspectiveusingbio-logging. Scientific Reports,9: 12445.
+[4] Liang,K.-Y.,Zeger,S.L.(1986).Longitudinaldataanalysisusinggeneralizedlinearmodels. Biometrika,73(1): 13–22.
+[5] McNemar,Q.(1947).Noteonthesamplingerrorofthedifferencebetweencorrelatedproportionsorpercentages. Psychometrika,12(2): 153–157.
+[6] Stuart,A.(1955).Atestforhomogeneityofthemarginaldistributionsinatwo-wayclassification. Biometrika,42(3/4): 412–416.
+[7] Efron,B.,Tibshirani,R.(1994). An Introduction to the Bootstrap.Chapman&Hall/CRC.
+[8] Royston,P.,Parmar,M.K.B.(2013).Restrictedmeansurvivaltime: analternativetothehazardratio. BMC Medical Research Methodology,13:
+152.
+Team#apmcm263XXXXX Page24of 24
+A. Reproducibilityanddataavailability
+A.1Reproduction
+Allresultsaredeterministicgiventheseeds. Thepipelinehasthreescripts.
+1. q1_q2.py — descriptive statistics, Kruskal–Wallis and Mann–Whitney tests with Holm correction, repeated stratified five-fold cross-validation,
+date-holdoutvalidation,compositefidelity,monotonefitting,bootstrapintervalsandtheWeibullcomparisonsofProblem2. Seed2026.
+2. generate.py — paired McNemar tests, GEE models, the eight-combination permutation test, the two-part AFT model, the nine-row prediction
+table,CEIcurvesandradii,expectedrespondersandthescenarioanalysis. Blockbootstrap: 2000resamplesofthe30blocks;combinationpermu-
+tation: 5000swaps.
+3. make_figs.py—theeightfigures.
+Environment: Python3.14withnumpy2.5,pandas3.0,matplotlib3.11andstatsmodelsfortheGEEandAFTfits;XeLaTeXfortypesetting. Total
+runtimeunderfiveminutes.
+A.2Dataandcodeavailability
+The data are those distributed with the 2026 APMCM Problem C and archived by the problem setters in the public Zenodo record cited in the
+problemstatement(Data01–11andSupplementary1–5). Noexternaldatawereused. Thethreescriptsabovereadonlytheninecorrelationfiles,Data01
+andData02fromthesuppliedarchive;they,togetherwiththeintermediateresulttables,areprovidedassupplementarymaterial,soeverynumberinthis
+papercanberegeneratedexactly.

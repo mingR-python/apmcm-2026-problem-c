@@ -1,0 +1,125 @@
+% !Mode:: "TeX:UTF-8"
+% 2026 APMCM Problem C -- full paper
+% Compile with: xelatex main.tex  (run twice for the table of contents)
+\documentclass{apmcmthesis}
+\renewcommand*{\baselinestretch}{1.05}
+\geometry{top=24mm,bottom=24mm,left=25mm,right=25mm}
+
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+
+% lightweight theorem-like blocks (no extra package dependency)
+\newenvironment{prop}[1]{\par\medskip\noindent\textbf{Proposition #1.}\ }{\par\medskip}
+\newenvironment{proofsketch}{\par\noindent\textit{Proof.}\ }{\par\medskip}
+\newenvironment{remark}{\par\noindent\textit{Remark.}\ }{\par\medskip}
+
+\graphicspath{{./}}
+\setlength{\emergencystretch}{1.5em}
+
+\titleformat{\section}{\centering\normalfont\Large\bfseries}{\thesection.}{.5em}{}
+
+%%%%%%%%%%%% 相关信息 %%%%%%%%%%%%%%%%%%%%%%%%%%%
+\tihao{C}
+\baominghao{apmcm263XXXXX}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\begin{document}
+\pagestyle{frontmatterstyle}
+
+\begin{abstract}
+African penguins (\textit{Spheniscus demersus}) are critically endangered and depend on acoustic
+contact at sea to maintain group cohesion and to recruit conspecifics to foraging aggregations.
+The problem supplies three bodies of evidence --- acoustic measurements of 108 sea-surface calls,
+278 playback trials organised as 139 matched call--control pairs, and propagation correlations at
+seven distances from 4 to 256 m --- and asks for the connections between them. We establish four
+results.
+
+\emph{Acoustics.} The three call types are separated by where their spectral energy sits, not by
+duration or bandwidth. Peak frequency survives Holm correction across six descriptors
+($H=12.28$, $p=0.013$); the first fundamental is marginal ($p=0.052$) and the median frequency
+does not survive ($p=0.161$). A classifier confined to the six shared continuous descriptors
+reaches a macro-$F_1$ of 0.458 against a majority-class baseline of 0.407. The macro-$F_1$ of
+0.952 obtained once the structural indicators enter is not a classification result: the presence
+of a second fundamental is a deterministic function of the call type, so that classifier recovers
+the label rather than describing the sound.
+
+\emph{Propagation.} The composite fidelity $F_t(d)$ of the three propagation correlations is
+nearly flat to 32 m and falls by a factor of four between 64 and 256 m. Inverting it at the
+potential-recognition threshold $\tau=0.5$ gives 84.7 m (flat), 144.6 m (modulated) and 169.7 m
+(two-voice). Flat calls are last at every threshold and in every model family. Two-voice calls
+lead modulated calls at every threshold and in every family except a flexible spline at
+$\tau=0.7$ (margin $-4$ m); the size of the lead ranges from 0 to 35 m. The three correlations
+are not independent evidence: the spectrogram and amplitude-spectrum metrics agree at
+$r=0.81$--$0.97$, so equal weighting is justified as the neutral choice and the envelope weight is
+the single parameter that can reverse the ranking, with critical value $w^*=0.49$ at 256 m.
+
+\emph{Behaviour.} Natural calls raise the response rate from 12.9\% to 64.8\% (McNemar
+OR $=37.0$, 95\% CI 9.9--311); the pooled comparison of the same data gives 12.4. Excluding the
+nine trials at $\leq10$~m, where at 5~m three of three controls also responded, call type
+(OR 14.9--26.3 against control) and group size (OR 0.94 per bird, $p=0.007$) are associated with
+response, and distance is flat over 20--200~m (OR 0.90, 0.48--1.72). Playback changes the
+distribution of the eight response combinations (paired permutation $p=0.0002$). Time to first
+response has a conditional median of 2~s and no distance gradient over the valid range.
+
+\emph{Conservation.} We define the communication effectiveness index
+$\mathrm{CEI}(d)=F_t(d)\,P_{\mathrm{recruit},t}$ and prove that, because recruitment is
+distance-invariant within the identifiable range, the index's level sets coincide with the
+fidelity contours. The distance limit on communication is therefore acoustic rather than
+motivational. The radii at the three recognition tiers are 35--85 m (flat), 78--145 m (modulated)
+and 79--170 m (two-voice), and we convert them into a buffer-width table in which a 200 m buffer
+preserves fidelity 0.24, 0.36 and 0.41 for the three call types, whereas 85 m preserves 0.50 for
+all three.
+
+\keywords{paired playback design \quad composite fidelity \quad censored latency \quad
+communication effectiveness index \quad acoustic limiting distance}
+\end{abstract}
+
+\newpage
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\newpage
+\pagestyle{mainmatterstyle}
+\setcounter{page}{1}
+
+\input{sections/intro}
+\input{sections/data}
+\input{sections/q1}
+\input{sections/q2}
+\input{sections/q3}
+\input{sections/q4}
+\input{sections/discussion}
+\input{sections/conclusion}
+
+\footnotesize
+\begin{thebibliography}{9}
+\bibitem{ref1} Pichegru, L., et al. (2012). Behavioural inertia places a top marine predator at
+risk from environmental change. \textit{Marine Biology}, 159: 1191--1200.
+\bibitem{ref2} Favaro, L., et al. (2016). Vocal individuality cues in the African penguin
+(\textit{Spheniscus demersus}). \textit{Bioacoustics}, 25(2): 155--171.
+\bibitem{ref3} Thiebault, A., et al. (2019). Seabird acoustic communication at sea: a new
+perspective using bio-logging. \textit{Scientific Reports}, 9: 12445.
+\bibitem{ref4} Liang, K.-Y., Zeger, S. L. (1986). Longitudinal data analysis using generalized
+linear models. \textit{Biometrika}, 73(1): 13--22.
+\bibitem{ref5} McNemar, Q. (1947). Note on the sampling error of the difference between
+correlated proportions or percentages. \textit{Psychometrika}, 12(2): 153--157.
+\bibitem{ref6} Stuart, A. (1955). A test for homogeneity of the marginal distributions in a two-way
+classification. \textit{Biometrika}, 42(3/4): 412--416.
+\bibitem{ref7} Efron, B., Tibshirani, R. (1994). \textit{An Introduction to the Bootstrap}.
+Chapman \& Hall/CRC.
+\bibitem{ref8} Royston, P., Parmar, M. K. B. (2013). Restricted mean survival time: an
+alternative to the hazard ratio. \textit{BMC Medical Research Methodology}, 13: 152.
+\end{thebibliography}
+
+\newpage
+\appendix
+\section{Reproducibility and data availability}
+\input{sections/appendix}
+
+\end{document}

@@ -1,0 +1,208 @@
+\section{Problem 2: propagation, fidelity and effective range}\label{sec:q2}
+
+\subsection{One fidelity index from three correlations}
+
+For each call type the archive supplies three correlation series measured against the 1 m
+reference recording --- spectrogram, amplitude spectrum and envelope --- at seven distances from 4
+to 256 m. The problem requires all three to enter jointly, so we define
+\begin{equation}\label{eq:fidelity}
+  F_t(d) \;=\; \sum_{m\in\{\mathrm{s},\mathrm{a},\mathrm{e}\}} w_m\, r_{m,t}(d),
+  \qquad \sum_m w_m = 1 ,
+\end{equation}
+with equal weights as the baseline, and project the seven distance means onto the class of
+non-increasing sequences by isotonic regression. The projection is the minimal loss of information
+that makes the inverse $F^{-1}$ well defined; the fitted families of
+Section~\ref{sec:q2-sens} relax it. Since each $r$ is a correlation, $F\in[0,1]$ without further
+normalisation, and the scale is anchored by the data: at 4 m all three types lie between 0.63 and
+0.92.
+
+The three components are not independent evidence. The spectrogram and amplitude-spectrum
+correlations agree at $r=0.81$--$0.97$ per call type, and a principal-component analysis of the
+three gives a first component explaining 73.5--85.2\% of the variance with loadings
+$(0.35,0.35,0.30)$. Equal weighting therefore places two thirds of the weight on one effective
+dimension, which is the argument for calling it neutral rather than informative. The envelope is
+the only substantially independent component, and Section~\ref{sec:q2-sens} shows that it is also
+the only one that can reverse the ranking.
+
+\input{sections/q2_rawtable}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.44\textwidth]{figs/fig2_fidelity.png}
+  \caption{Composite fidelity against distance with the two focal thresholds. The raw means are
+  non-monotone at short range --- modulated and two-voice rise from 4 to 8 m --- and the isotonic
+  projection removes the rise.}\label{fig:q2-fidelity}
+\end{figure}
+
+Three structural facts precede any fitting. Fidelity is nearly flat to 32 m for all three types.
+It falls by a factor of four between 64 and 256 m, with two-voice retaining the most at 128 m
+(0.654 against 0.553 for modulated and 0.359 for flat). And the envelope starts far below the
+other two (0.65 at 4 m) and declines steepest, which makes it the strictest filter.
+
+\subsection{Degradation models and the threshold scheme}
+
+The problem asks for a separate degradation model for each call type. Seven distance means give
+seven points, so we fit four specifications in three families and report all of them: a
+monotone interpolation on the $\log_2$ axis (the isotonic curve, which imposes only that fidelity
+does not increase with distance), a quadratic-in-log-distance spline, a four-parameter logistic and
+three- and four-parameter Weibull decays. Leave-one-distance-out error and the implied radii are in
+Table~\ref{tab:q2-models}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Leave-one-distance-out RMSE and the implied effective ranges at the two focal thresholds,
+  by model family.}\label{tab:q2-models}
+  \small
+  \begin{tabular}{llrrrrr}
+    \toprule
+    & & & \multicolumn{3}{c}{$d^*(\tau)$ (m)} & \\
+    \cmidrule(lr){4-6}
+    Call type & Model & LOO RMSE & $\tau=0.5$ & $\tau=0.6$ & $\tau=0.7$ & \\
+    \midrule
+    flat & isotonic (primary) & --- & 84.7 & 62.6 & 35.4 & \\
+         & spline (2 df) & 0.0373 & 87.6 & 57.7 & 34.2 & \\
+         & logistic & 0.0179 & 84.9 & 60.9 & 39.0 & \\
+         & Weibull, 3 par. & 0.0366 & 88.8 & 60.4 & 35.4 & \\
+         & Weibull, 4 par. & 0.0256 & 86.2 & 61.9 & 38.9 & \\
+    \midrule
+    mod  & isotonic (primary) & --- & 144.6 & 109.2 & 77.7 & \\
+         & spline (2 df) & 0.1124 & 134.6 & 91.2 & 56.6 & \\
+         & logistic & 0.0342 & 145.9 & 113.5 & 79.8 & \\
+         & Weibull, 3 par. & 0.0355 & 150.6 & 114.0 & 75.4 & \\
+         & Weibull, 4 par. & 0.0392 & 150.0 & 113.9 & 75.8 & \\
+    \midrule
+    tv   & isotonic (primary) & --- & 169.7 & 141.2 & 79.3 & \\
+         & spline (2 df) & 0.1697 & 151.2 & 95.5 & 52.4 & \\
+         & logistic & 0.1388 & 179.8 & 147.1 & 101.4 & \\
+         & Weibull, 3 par. & 0.1341 & 185.1 & 149.0 & 96.9 & \\
+         & Weibull, 4 par. & 0.0415 & 185.1 & 149.0 & 96.9 & \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The threshold scheme converts fidelity into a graded claim about recognisability
+(Table~\ref{tab:q2-thresholds}). The three tiers are operational definitions spanning the range a
+receiver might use.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Three-tier recognition scheme. The two focal criteria are shown in bold.}\label{tab:q2-thresholds}
+  \small
+  \begin{tabular}{llll}
+    \toprule
+    Tier & $\tau$ & Reading & Role \\
+    \midrule
+    Potential recognition & \textbf{0.5} & the signal is still distinguishable from noise & \textbf{focal criterion 1} \\
+    Recognition & 0.6 & the pattern is recoverable with effort & reported for continuity \\
+    Reliable recognition & \textbf{0.7} & the pattern is recoverable without effort & \textbf{focal criterion 2} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Effective range}
+
+Inverting the primary curve gives $d^*(\tau)=F_t^{-1}(\tau)$, computed by interpolation on the
+$\log_2$ axis and reported with a block-bootstrap interval over the 30 blocks
+(Table~\ref{tab:q2-ranges}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Effective range (m) by call type and criterion. Brackets: block-bootstrap 95\% interval
+  over the 30 blocks.}\label{tab:q2-ranges}
+  \small
+  \begin{tabular}{lrrr}
+    \toprule
+    Criterion & flat & mod & tv \\
+    \midrule
+    Potential, $\tau=0.5$ & 84.7 [80.5, 88.7] & 144.6 [134.5, 153.9] & 169.7 [167.3, 172.1] \\
+    Recognition, $\tau=0.6$ & 62.6 & 109.2 & 141.2 \\
+    Reliable, $\tau=0.7$ & 35.4 [32.6, 37.9] & 77.7 [76.1, 79.5] & 79.3 [76.0, 82.5] \\
+    \midrule
+    Half of $F(50)$ & 148.4 & 190.9 & 219.3 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+At the potential-recognition criterion the ordering is unambiguous and the intervals do not
+overlap: two-voice calls reach twice as far as flat calls, and modulated calls fall between. At
+the reliable-recognition criterion the two-voice and modulated radii converge (79.3 and 77.7~m),
+and under a flexible spline the difference changes sign ($-4$~m). The ordering that survives every
+threshold and every family is flat last; the two-voice lead is non-negative in every family at
+every threshold and its magnitude ranges from 0 to 35~m.
+
+The long-distance comparison quantifies the same point. A trapezoidal average on the log-distance
+axis over 64--256~m gives 0.576 (tv), 0.528 (mod) and 0.372 (flat). At 128~m the values are
+0.654, 0.553 and 0.359; at 256~m, 0.276, 0.250 and 0.176. Modulated calls lead at 64~m (0.757
+against 0.721), so the two-voice advantage is a far-field property: the margin over modulated
+shrinks from 0.10 at 128~m to 0.03 at 256~m.
+
+\subsection{Sensitivity: weights, thresholds, model family}\label{sec:q2-sens}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Effective ranges (m) under three fusion weightings, at the two focal thresholds.}\label{tab:q2-sens}
+  \small
+  \begin{tabular}{llrrr}
+    \toprule
+    Threshold & Weighting & flat & mod & tv \\
+    \midrule
+    $\tau=0.5$ & equal & 84.7 & 144.6 & 169.7 \\
+               & spectrogram and amplitude spectrum 0.4 each & 94.8 & 154.6 & 180.7 \\
+               & envelope 0.5 & 71.3 & 129.9 & 155.9 \\
+    \midrule
+    $\tau=0.7$ & equal & 35.4 & 77.7 & 79.3 \\
+               & spectrogram and amplitude spectrum 0.4 each & 45.5 & 88.1 & 120.8 \\
+               & envelope 0.5 & 25.5 & 66.8 & \textbf{12.1} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The envelope row at $\tau=0.7$ is the extreme case: half the weight on the envelope cuts the
+two-voice radius from 79~m to 12~m and reverses the ranking, because the two-voice envelope
+correlation at 256~m is the lowest of the three (0.139 against 0.170 for flat and 0.223 for
+modulated) while its spectrogram correlation is the highest (0.318). The claim that two-voice calls
+travel furthest is true for the spectral metrics, false for the envelope, and true of the
+equal-weight composite.
+
+The reversal has a closed form, which turns a table into a criterion.
+
+\begin{prop}{2 (critical envelope weight)}\label{prop:weight}
+Write $F_w = w\,r_{\mathrm e} + (1-w)(r_{\mathrm s}+r_{\mathrm a})/2$ and, at a fixed distance,
+$\Delta_{\mathrm e}=r_{\mathrm e}^{A}-r_{\mathrm e}^{B}$ and
+$\Delta_{sa}=\bigl[(r_{\mathrm s}^{A}+r_{\mathrm a}^{A})-(r_{\mathrm s}^{B}+r_{\mathrm a}^{B})\bigr]/2$.
+Then $F_w^{A}\geq F_w^{B}$ if and only if $w\,(\Delta_{\mathrm e}-\Delta_{sa})\geq-\Delta_{sa}$.
+When $\Delta_{\mathrm e}<\Delta_{sa}$ the critical weight is
+\begin{equation}
+  w^{*}=\frac{\Delta_{sa}}{\Delta_{sa}-\Delta_{\mathrm e}},
+\end{equation}
+and the ranking reverses for $w>w^{*}$.
+\end{prop}
+\begin{proofsketch}
+$F_w^A-F_w^B=w\Delta_{\mathrm e}+(1-w)\Delta_{sa}=\Delta_{sa}+w(\Delta_{\mathrm e}-\Delta_{sa})$.
+Setting the right side to zero and solving gives $w^*$; the sign of the difference is that of
+$(w^*-w)(\Delta_{sa}-\Delta_{\mathrm e})$.
+\end{proofsketch}
+
+At 256~m, two-voice against modulated, $\Delta_{\mathrm e}=0.139-0.223=-0.084$ and
+$\Delta_{sa}=0.0805$, so $w^{*}=0.489$: the composite ranking of these two types is determined by
+the envelope weight alone above the midway point. Against flat the critical weight is
+$w^{*}=0.842$. Evaluated at the level of the crossing distance rather than at a single distance,
+the critical weight falls with the threshold --- $w^{*}=0.99$ at $\tau=0.5$, $0.67$ at $\tau=0.6$
+and $0.34$ at $\tau=0.7$ --- because at a stricter criterion the crossing moves to a distance where
+the envelope has already collapsed. Equal, spectral-heavy and principal-component weightings all
+sit below $0.34$ and therefore preserve the two-voice ordering at every threshold.
+
+The third dimension is model family, and Table~\ref{tab:q2-models} has already priced it: for
+flat calls the four specifications agree to within 4~m at every threshold, for modulated to within
+16~m, and for two-voice to within 34~m at $\tau=0.5$ and 49~m at $\tau=0.7$. The spread is
+material relative to the bootstrap interval ($\pm2$~m), and the honest report of a two-voice
+radius is the model-family range, not the isotonic point.
+
+\subsection{Hand-off to Problem 4}
+
+Problem~4 needs the fidelity surface on the playback distance grid. We pass on $F_t(d)$ at
+4, 8, 16, 32, 64, 128 and 256~m from the equal-weight composite, with the three statements that
+constrain its use: the values at 4--32~m are nearly flat and differently ordered at different
+distances; the two-voice lead at long range is a property of the spectral metrics and not of the
+envelope; and the model-family range is wider than the sampling interval, so a radius is quoted as
+an interval over families.

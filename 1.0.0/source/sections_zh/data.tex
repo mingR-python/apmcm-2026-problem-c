@@ -1,0 +1,147 @@
+\section{数据、设计与记号}\label{sec:data}
+
+\subsection{三份数据}
+
+题目给出三类证据，见表~\ref{tab:data}。
+
+\begin{table}[htbp]
+  \centering
+  \caption{本文使用的数据。}\label{tab:data}
+  \small
+  \begin{tabular}{llll}
+    \toprule
+    来源 & 内容 & 规模 & 用于 \\
+    \midrule
+    Data01 & 海面叫声的声学测量 & 108 条 $\times$ 11 个字段 & 问题 1 \\
+    Data02 & 回放实验，叫声／对照成对 & 278 行 = 139 对 $\times$ 40 个字段 & 问题 3、4 \\
+    Data03--11 & 七个距离上的传播相关性 & 9 个文件 $\times$ 300 行 $\times$ 7 个距离 & 问题 2、4 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+声学数据含 flat 44 条、modulated 40 条、two-voice 24 条。有两个字段是\textbf{结构性}缺失而非
+测量失败：第二基频 $F_{02}$ 只出现在 two-voice（24/24 有值，其余 84 条全缺）；脉冲率出现在
+modulated（34/40）与 two-voice（20/24），flat 一条也没有（0/44）。这是叫声类型的属性，
+第~\ref{sec:q1} 节说明把它当协变量会产生什么后果。
+
+\subsection{配对回放设计}\label{sec:paired}
+
+139 个实验（\texttt{expID}）各含两行：一条自然叫声、一条对照，同日、同一行为情境播放。这一
+配对结构是数据集中最重要的事实，它决定了估计量。
+
+要比较的量在配对内部。把 139 条叫声行与 139 条对照行池化会丢掉配对，从而削弱效应：池化比值比
+为 12.4，而配对 McNemar 比值比为 37.0（第~\ref{sec:q3-overall} 节）。配对在日期与情境层面完整，
+在距离层面不完整：139 对全部同日同情境，只有 49 对同距离，其余 90 对相差 $-150$ 至 $+120$ m。
+因此配对单元是聚类单元（广义估计方程，可交换工作相关阵），等距子集作为敏感性分析。
+
+139 次叫声试验重复使用 28 条播放音轨（对照另有一条伪音轨），平均每轨 4.96 次，响应在音轨层面的
+组内相关为 0.079。由于每类叫声对应的音轨数少（11、7、10），它作为敏感性维度处理，而不作为第二个
+随机效应。
+
+\subsection{派生结局}
+
+Data02 中的响应指示变量全部是派生量。以下恒等式对全部 278 行无一例外成立：
+\begin{align}
+  \text{HeadsUpYesNo} &= \mathbf{1}\{\text{HeadsUpDuration}>0\}, \\
+  \text{ApproachYesNo} &= \mathbf{1}\{\text{ApproachDuration}>0\}, \\
+  \text{VocalYesNo} &= \mathbf{1}\{\text{VocalNcalls}>\text{VocalNcallsBefore}\}, \\
+  \text{ResponseYesNo} &= \text{HeadsUp} \lor \text{Vocal} \lor \text{Approach}.
+\end{align}
+
+第三式把「鸣叫」定义为相对播放前基线的\textbf{净增加}。因此有 4 行
+\texttt{VocalYesNo}$=0$ 而 \texttt{VocalNcalls}$>0$：播放后确实叫了，但比播放前少。这是定义，
+不是错误，这些行保留。表~\ref{tab:defsens} 在三种替代定义下重算：任一类响应总数在 108 与 112
+之间、对照在 18 与 20 之间，第~\ref{sec:q3} 节没有一条结论依赖这一约定。
+
+\begin{table}[htbp]
+  \centering
+  \caption{响应计数的定义敏感性（全部 278 行）。S0 为主定义。}\label{tab:defsens}
+  \small
+  \begin{tabular}{llrrr}
+    \toprule
+    情景 & 定义 & 鸣叫事件 & 任一响应 & 其中对照 \\
+    \midrule
+    S0 & 净增加（主定义） & 81 & 108 & 18 \\
+    S1 & 任何播放后鸣叫 & 85 & 111 & 20 \\
+    S2 & 接近尝试（有潜伏期） & 81 & 109 & 18 \\
+    S3 & S1 与 S2 合并 & 85 & 112 & 20 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{有效推断范围}\label{sec:valid}
+
+有 9 次试验在 10 m 及更近处播放，5 m 处的 6 次全部出现响应，其中 3 次是	extbf{对照}
+（表~
+ef{tab:prox}）。对照不含叫声信息，这些响应来自船体与观察者的接近，而不是声学信号。这
+9 次试验位于对数距离轴的最左端，对距离斜率的影响最大。有效推断范围因此取 $d\geq20$ m：
+269 行、138 个实验。
+
+\begin{table}[htbp]
+  \centering
+  \caption{10 m 及以内的试验。5 m 一组中三次对照全部响应。}\label{tab:prox}
+  \small
+  \begin{tabular}{lrrrr}
+    \toprule
+    距离 & 叫声行 & 叫声响应 & 对照行 & 对照响应 \\
+    \midrule
+    5 m & 3 & 3 & 3 & 3 \\
+    10 m & 1 & 1 & 2 & 1 \\
+    \midrule
+    合计 & 4 & 4 & 5 & 4 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+配对比较不受影响：一对就是一次试验，两臂俱在，问题 3 的首要结论仍基于全部 139 对。被限制的是
+	extbf{距离}梯度，第~
+ef{sec:q3-factors} 节同时报告两种口径。
+
+\subsection{传播数据的嵌套结构}
+
+九个传播文件各含 300 行、7 列（每个距离一列）。300 行不是 300 次独立试验：它们构成 30 个连续的
+10 行块，每块是一个叫声级单元在七个距离上的重复测量。仅用一个块指示变量即可解释行方差的
+55.7\%（two-voice）、72.2\%（flat）、80.2\%（modulated）；设计效应中位数为 6.46，等效样本量
+约每个距离 46 次而非 300 次。按行独立重采样得到的区间会窄约 2.5 倍。因此本文所有关于半径的
+不确定性陈述都使用对 30 个块的\textbf{块自助法} \cite{ref7}。
+
+同一叫声类型内，三种指标的缺失位置完全相同，这证明三列描述的是同一批试验，可以按行平均；
+不同叫声类型之间不匹配，因为没有共享的试验编号。
+
+\subsection{记号与假设}
+
+表~\ref{tab:symbols} 固定记号。五条假设支撑全文，每条都给出支撑证据与检验它的敏感性分析。
+
+\begin{table}[htbp]
+  \centering
+  \caption{记号。}\label{tab:symbols}
+  \small
+  \begin{tabular}{ll}
+    \toprule
+    记号 & 含义 \\
+    \midrule
+    $r_{m,t}(d)$ & 指标 $m\in\{\text{频谱图},\text{幅度谱},\text{包络}\}$ 在距离 $d$ 的平均相关 \\
+    $F_t(d)$ & 复合保真度，式~\eqref{eq:fidelity} \\
+    $\tau$ & 保真度阈值（识别档） \\
+    $d^*(\tau)$ & 有效距离，$F_t(d)=\tau$ 的解 \\
+    $P_{\mathrm{any}}$、$P_{\mathrm{recruit}}$ & 响应概率、招募（接近或鸣叫）概率 \\
+    $\mathrm{CEI}$ & 通信有效性指数，式~\eqref{eq:cei} \\
+    $\kappa$ & 指数阈值 \\
+    $W$ & 观察窗，60 s \\
+    $\rho$ & 响应群体中参与响应的个体比例 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{description}[leftmargin=1.2em,itemsep=2pt]
+  \item[A1] \textbf{三种相关性测量同一个潜在保真度。}依据：频谱图与幅度谱在每个呼叫类型内的
+        相关为 $r=0.81$--$0.97$，第一主成分解释 73.5--85.2\% 的方差。等权作为中性汇总；包络
+        权重在 $[0,1]$ 上扫描（第~\ref{sec:q2-sens} 节）。
+  \item[A2] \textbf{同一实验内两臂可交换。}依据设计（同日、同情境，49 对同距离）。
+  \item[A3] \textbf{$W=60$ s 处删失非信息。}观察窗未记录；60 s 是时长字段的上界，且超过最大
+        观测潜伏期（47.8 s）。敏感性取 48、90、120 s。
+  \item[A4] \textbf{响应以感知为前提。}对照组的招募事件只占 1.7\%，远低于叫声的 44.7\%，
+        因此招募事件几乎专属于自然叫声（第~\ref{sec:q4-form} 节）。
+  \item[A5] \textbf{保真度与招募可乘性分离。}两个必要条件的生态学读法；其经验内容由
+        命题~\ref{prop:calib} 给出。
+\end{description}
