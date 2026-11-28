@@ -1,0 +1,109 @@
+\section{数据、设计与记号}\label{sec:data}
+
+\subsection{三份数据}
+
+题目给出三类证据，汇总于表~\ref{tab:data}。
+
+\begin{table}[htbp]
+  \centering
+  \caption{本文使用的数据。}\label{tab:data}
+  \small
+  \begin{tabular}{llll}
+    \toprule
+    来源 & 内容 & 规模 & 用于 \\
+    \midrule
+    Data01 & 海面叫声的声学测量 & 108 条叫声 $\times$ 11 个字段 & 问题 1 \\
+    Data02 & 回放试验，叫声／对照配对 & 278 行 = 139 对 $\times$ 40 个字段 & 问题 3、4 \\
+    Data03--11 & 7 个距离上的传播相关性 & 9 个文件 $\times$ 300 行 $\times$ 7 个距离 & 问题 2、4 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+声学文件包含 44 条 flat、40 条 modulated 与 24 条 two-voice 叫声。有两个字段是\emph{结构性}缺失，
+而不是丢失：第二基频 $F_{02}$ 只对 two-voice 叫声存在（24/24 有值，其余为 0/84），脉冲率在
+modulated（34/40）与 two-voice（20/24）叫声中存在，但对 flat 叫声从不存在（0/44）。这一结构是
+叫声类型的属性，若把它当作普通协变量处理，就会把标签泄漏进分类器；第~\ref{sec:q1} 节量化了这种
+泄漏。
+
+\subsection{配对回放设计}\label{sec:paired}
+
+139 个实验（\texttt{expID}）各恰好包含两行：一条自然叫声与一条对照，在同一日期、同一行为情境下
+播放。这是一个配对设计（matched-pair design），也是数据集中最重要的单一结构事实。由此有三个
+推论。
+
+第一，关注的比较在配对内部。把 139 条叫声行与 139 条对照行池化的检验会丢弃配对，从而削弱效应：
+池化比值比为 12.4，而配对 McNemar 比值比为 37.0（第~\ref{sec:q3-overall} 节）。
+
+第二，匹配在日期与情境层面是完整的，但在距离层面不完整。全部 139 对共享同一日期与同一情境；
+只有 49 对共享同一距离，其余 90 对相差 $-150$ 至 $+120$ m。因此配对是组层面的工具，而不是
+距离匹配的工具。我们把配对用作聚类单元（广义估计方程，generalised estimating equations，采用
+可交换工作相关结构），并把等距子集作为敏感性分析而非主要估计来报告。
+
+第三，139 次叫声试验重复使用 28 条不同的播放音轨（对照另加一条伪音轨），平均每条音轨 4.96 次
+试验。因此试验在刺激层面也不独立。响应在音轨层面的组内相关（intraclass correlation）为 0.079，
+数值虽小但非零；我们把它作为一个敏感性维度，而不是主要模型中的第二个随机效应，因为每种叫声
+类型对应的音轨数很少（11、7 与 10）。
+
+\subsection{派生结局与定义敏感性}\label{sec:derived}
+
+Data02 中的响应指示变量是派生量，而不是独立观测。以下恒等式对全部 278 行无一例外成立：
+\begin{align}
+  \text{HeadsUpYesNo} &= \mathbf{1}\{\text{HeadsUpDuration}>0\}, \\
+  \text{ApproachYesNo} &= \mathbf{1}\{\text{ApproachDuration}>0\}, \\
+  \text{VocalYesNo} &= \mathbf{1}\{\text{VocalNcalls}>\text{VocalNcallsBefore}\}, \\
+  \text{ResponseYesNo} &= \text{HeadsUp} \lor \text{Vocal} \lor \text{Approach}.
+\end{align}
+
+第三个恒等式值得强调。\texttt{VocalYesNo} 度量的是相对回放前基线的\emph{净增加}，而不是是否
+发生过任何发声。因此有四行的 \texttt{VocalYesNo}$=0$ 而 \texttt{VocalNcalls}$>0$：鸟在回放后
+确实发声了，但少于回放前。这些行不是数据错误，我们也不删除它们。为表明结论不依赖这一约定，
+我们在三种替代定义下重新计算响应计数（表~\ref{tab:defsens}）。
+
+\begin{table}[htbp]
+  \centering
+  \caption{响应计数的定义敏感性（全部 278 行，叫声与对照合并）。S0 为主要定义。}\label{tab:defsens}
+  \small
+  \begin{tabular}{llrrr}
+    \toprule
+    情景 & 定义 & 发声事件 & 任一响应（278 行） & 其中对照 \\
+    \midrule
+    S0 & 净增加（主要） & 81 & 108 & 18 \\
+    S1 & 任何回放后发声 & 85 & 111 & 20 \\
+    S2 & 接近尝试（记录了潜伏期） & 81 & 109 & 18 \\
+    S3 & S1 与 S2 合并 & 85 & 112 & 20 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+在三种替代定义下，任一响应试验的总数（叫声与对照合并）在 108 与 112 之间变动，其中 18--20 次为
+对照，因此第~\ref{sec:q3} 节的定性结论不是定义的产物。
+
+\subsection{传播数据的嵌套结构}
+
+九个传播文件各含 300 行与七列，每个距离一列。这些行不是 300 次独立试验。它们构成 30 个连续的
+十行块，每块对应一个叫声级单元，在全部七个距离上测量。仅一个块指示变量就解释了保真度行级方差的
+55.7\%（two-voice）、72.2\%（flat）与 80.2\%（modulated）；设计效应（design effect）中位数为
+6.46，相当于每个距离约 46 的有效样本量，而不是 300。任何通过独立重采样行计算得到的区间都窄了
+约 2.5 倍。因此，第~\ref{sec:q4} 节中关于 CEI 半径的所有不确定性陈述都使用对 30 个块重采样的
+\emph{块}自助法（block bootstrap），而不是对行重采样 \cite{ref7}。表~\ref{tab:q2-ranges} 中 Q2
+的阈值半径使用记录级自助法，应解读为下界；模型族范围才是诚实的汇总。
+
+在同一叫声类型内，三种指标的缺失值模式完全相同，这证实三列描述的是同一批试验，可以按行平均。
+在不同叫声类型之间，行无法匹配，因为没有共享的试验标识符；我们从不假设 flat 文件的第 $i$ 行与
+modulated 文件的第 $i$ 行是同一事件。
+
+\subsection{假设}
+
+四条假设支撑整个分析，每条都连同支持它的证据一起陈述。
+
+\begin{description}[leftmargin=1.2em,itemsep=2pt]
+  \item[A1] \textbf{三种相关性度量同一个潜在保真度。}依据是频谱图（spectrogram）与幅度谱
+  （amplitude spectrum）指标之间的强相关（每种叫声类型 $r=0.81$--$0.97$）。尽管如此，我们把
+  等权重视为一个选择而非事实，并在第~\ref{sec:q4-sens} 节中改变它。
+  \item[A2] \textbf{回放配对在同一实验内可交换。}由设计保证（同一日期、同一情境，49 对中同一
+  距离）；在等距子集上被放松。
+  \item[A3] \textbf{在 $W=60$ s 处删失是非信息的。}观察窗在数据中没有记录；60 s 是时长字段的
+  上界，且超过观测到的最大潜伏期（47.8 s）。我们在 48、90 与 120 s 上改变 $W$。
+  \item[A4] \textbf{保真度与招募可乘性分离。}这是一个带有生态学依据的建模选择（两个必要条件），
+  而不是可检验的定律；我们在第~\ref{sec:q4} 节中明确说明了这一点。
+\end{description}

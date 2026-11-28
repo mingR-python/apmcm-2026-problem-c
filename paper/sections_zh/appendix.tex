@@ -1,0 +1,126 @@
+\subsection*{A.1 复现}
+
+给定随机种子后，全部结果确定。流程由三个脚本组成。
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \texttt{q1\_q2.py} —— 描述统计、带 Holm 校正的 Kruskal--Wallis 与 Mann--Whitney 检验、
+        重复分层五折交叉验证（cross-validation）、日期留出验证（date-holdout validation）、
+        复合保真度（composite fidelity）、单调拟合（monotone fitting）、自助法（bootstrap）区间，
+        以及问题~2 的 Weibull 比较。种子 2026。
+  \item \texttt{generate.py} —— 配对 McNemar 检验、GEE 模型、八组合置换检验（permutation test）、
+        两段式 AFT 模型、九行预测表、CEI 曲线与半径、期望响应个体数，以及情景分析。
+        块自助法（block bootstrap）：对 30 个块做 2000 次重抽样；组合置换：5000 次交换。
+  \item \texttt{make\_figs.py} —— 八张图。
+\end{enumerate}
+
+环境：Python 3.14，numpy 2.5、pandas 3.0、matplotlib 3.11，以及用于 GEE 与 AFT 拟合的
+statsmodels；排版用 XeLaTeX。总运行时间不超过五分钟。
+
+\subsection*{A.2 数据与代码的可获取性}
+
+数据为 2026 APMCM C 题随题提供、并由命题方在题面所引公开 Zenodo 记录中存档的数据
+（Data01--11 与 Supplementary~1--5）。未使用任何外部数据。上述三个脚本只读取所给档案中的
+九个相关性文件、Data01 与 Data02；这些脚本连同中间结果表一并作为支撑材料提供，因此本文中的
+每一个数字都可精确重跑。
+
+
+\subsection*{A.3 叫声类型效应的日期调整敏感性分析}
+
+日期与叫声类型强相关（Cram\'er's $V=0.528$），因此叫声类型的比值比（odds ratio）原则上可能是
+每种叫声在何时播放所造成的假象。表~\ref{tab:date-adj} 对式~\eqref{eq:gee} 的模型重新拟合，
+为每个录制日期加入固定效应（12 个水平、19 个参数、139 个聚类）。
+
+\begin{table}[htbp]
+  \centering
+  \caption{调整录制日期前后的叫声类型比值比。}\label{tab:date-adj}
+  \small
+  \begin{tabular}{lrrrr}
+    \toprule
+    & \multicolumn{2}{c}{未调整} & \multicolumn{2}{c}{日期调整后} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+    叫声类型 & OR [95\% CI] & $p$ & OR [95\% CI] & $p$ \\
+    \midrule
+    flat & 13.75 [6.58, 28.73] & $<0.001$ & 15.79 [6.44, 38.73] & $<0.001$ \\
+    mod & 16.28 [6.39, 41.47] & $<0.001$ & 45.98 [13.13, 161.07] & $<0.001$ \\
+    tv & 22.38 [9.47, 52.89] & $<0.001$ & 38.73 [12.90, 116.26] & $<0.001$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+调整使 modulated 与 two-voice 的比值比增大到原来的两到三倍，并显著加宽其区间，但每个效应
+仍然显著。因此，日期这一混杂因素只是放大了我们的不确定性，并没有把效应解释掉。
+
+\subsection*{A.4 指数背后的招募模型}
+
+式~\eqref{eq:cei} 的指数采用第二种响应定义——招募（recruitment，接近或发声）——并用相同的
+估计方程（estimating equations）拟合。表~\ref{tab:gee-recruit} 报告了该结果。其中最重要的一项
+是距离项。
+
+\begin{table}[htbp]
+  \centering
+  \caption{招募（接近或发声）的 GEE。n = 278，139 个聚类。}\label{tab:gee-recruit}
+  \small
+  \begin{tabular}{lrrr}
+    \toprule
+    项 & OR & 95\% CI & $p$ \\
+    \midrule
+    flat vs 对照 & 54.66 & 16.32--183.07 & $<0.001$ \\
+    mod vs 对照 & 42.59 & 13.08--138.63 & $<0.001$ \\
+    tv vs 对照 & 68.04 & 20.46--226.23 & $<0.001$ \\
+    $\log$ 距离（每 $e$ 倍） & 0.873 & 0.529--1.439 & 0.593 \\
+    群体大小（每只鸟） & 0.944 & 0.898--0.992 & 0.023 \\
+    情境：通勤 vs 之后 & 0.794 & 0.340--1.857 & 0.595 \\
+    情境：搜索 vs 之后 & 2.677 & 0.891--8.044 & 0.079 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+招募随距离仅微弱下降且不显著（$p=0.59$），而表~\ref{tab:q3-gee} 的任意响应结果则明显下降
+（$p=0.008$）。这一差别富有信息：距离主要压制的是低成本响应（抬头、发声），而不是接近的
+决定。这也意味着指数随距离的轮廓由保真度（fidelity）而非行为驱动。
+
+\subsection*{A.5 软件与源代码}
+
+软件：Python 3.14，numpy 2.5、pandas 3.0、matplotlib 3.11 与 statsmodels 0.15；
+排版用 XeLaTeX。
+
+完整源代码见随本文提交的支撑档案（\texttt{Capmcm26XXXXXXfj.zip}），这是提交规范的要求。
+它由三个文件组成，下面列出其大小与所产生的结果。
+
+\begin{table}[htbp]
+  \centering
+  \caption{支撑档案中的源文件。}\label{tab:code}
+  \small
+  \begin{tabular}{llrl}
+    \toprule
+    文件 & 产出 & 行数 & 随机种子 \\
+    \midrule
+    \texttt{q1\_q2.py} & 问题 1 与问题 2 的结果，图 1--2 & 473 & 2026 \\
+    \texttt{generate.py} & 问题 3 与问题 4 的结果，表 8--22 & 391 & 固定 \\
+    \texttt{make\_figs.py} & 图 1--8 & 232 & 固定 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+脚本只读取随题提供的数据文件并写出纯 CSV 表，因此本文中的每一个数字都可在没有任何私有依赖的
+情况下重新生成。附录未收录代码，因为其字符串字面量含有输出表的中文名称，会违反论文的英文
+唯一要求。
+
+\subsection*{A.6 版本}
+
+本文为 \textbf{2.0.0 版}。
+
+\begin{table}[htbp]
+  \centering
+  \caption{版本历史。}\label{tab:version}
+  \small
+  \begin{tabular}{llp{7.6cm}}
+    \toprule
+    版本 & 日期 & 变更 \\
+    \midrule
+    1.0.0 & 2026-11-26 & 初稿：四问链条、通信有效性指数与保护建议。 \\
+    2.0.0 & 2026-11-28 & AFT 参照水平更正为对照刺激；补充日期调整与招募模型两个附录；
+    补全引用；按内部互审意见修正响应组合与情景的表述。 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

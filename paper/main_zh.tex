@@ -1,0 +1,107 @@
+% !Mode:: "TeX:UTF-8"
+% 2026 APMCM C 题 -- 中文参考版（提交稿为英文版 main.tex）
+% 编译：xelatex main_zh.tex（跑两遍）
+\documentclass{apmcmthesis}
+\renewcommand*{\baselinestretch}{1.18}
+\geometry{top=24mm,bottom=24mm,left=25mm,right=25mm}
+
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+
+\newenvironment{prop}[1]{\par\medskip\noindent\textbf{命题 #1.}\ }{\par\medskip}
+\newenvironment{proofsketch}{\par\noindent\textit{证明.}\ }{\par\medskip}
+\newenvironment{remark}{\par\noindent\textit{注.}\ }{\par\medskip}
+
+\graphicspath{{./}}
+\setlength{\emergencystretch}{1.5em}
+
+\titleformat{\section}{\centering\normalfont\Large\bfseries}{\thesection.}{.5em}{}
+
+%%%%%%%%%%%% 相关信息 %%%%%%%%%%%%%%%%%%%%%%%%%%%
+\tihao{C}
+\baominghao{apmcm263XXXXX}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+\pagestyle{frontmatterstyle}
+
+\begin{abstract}
+非洲企鹅极度濒危，在海上依靠声学通信维持群体联系、把同伴招募到觅食集群。题目给出三份证据：
+108 条海面叫声的声学测量、组织为 139 对「叫声—对照」的 278 次回放实验、以及 4--256 m 七个距离
+上的传播相关性，并要求把它们连成一条链。本文给出四个结论。
+
+\textbf{声学。}三类叫声的差别在频谱位置上，不在时长或带宽上。峰值频率通过 Holm 校正
+（$H=12.28$，$p=0.013$）；第一基频边缘（$p=0.052$），中位频率不通过（$p=0.161$）。只用六项
+共有连续特征的分类器宏平均 $F_1$ 为 0.458（而多数类基线为 0.407）。加入「是否存在第二基频」
+后升到 0.952 —— 这不是分类变好了，而是	extbf{在复原类别定义}：第二基频的存在与 two-voice 标签
+严格等价（命题 1）。
+
+\textbf{传播。}三种相关性融合成复合保真度 $F_t(d)$，32 m 内近乎持平，64--256 m 之间下降为
+原来的四分之一。在潜在识别阈值 $\tau=0.5$ 处，三类有效距离为 84.7、144.6、169.7 m；在可靠
+识别阈值 $\tau=0.7$ 处为 35.4、77.7、79.3 m。flat 在每一档阈值、每一种模型族下都排最后；
+two-voice 对 modulated 的领先在每一族中都不为负，幅度从 0 到 35 m。三种相关性不是三份独立
+证据（频谱图与幅度谱 $r=0.81$--$0.97$），而包络是唯一可能改变排序的分量，其临界权重有闭式解
+（命题 2）：在 256 m 处 $w^{*}=0.489$。
+
+\textbf{行为。}自然叫声把响应率从 12.9\% 提高到 64.8\%（配对 McNemar OR $=37.0$，95\% CI
+9.9--311）；同样数据池化比较只得 12.4。两者之差即配对设计的价值。在 20--200 m 的有效范围内，
+叫声类型（相对对照 OR 14.9--26.3）与群体规模（每只 OR 0.94，$p=0.007$）与响应相关。八种响应
+组合的分布在播放后改变（配对置换 $p=0.0002$），对照组从未出现任何含「接近」的组合。首次响应
+时间中位数约 2 s，且其无响应删失项占限制平均生存时间（RMST）的 87--94\%（命题 3）。
+
+\textbf{保护。}定义通信有效性指数 $\mathrm{CEI}(d)=F_t(d)\,P_{\mathrm{recruit},t}$，它是两个
+必要条件的乘积，而非可互相补偿的加权和。由于招募概率在可识别范围内不随距离变化，索引的等值集
+恰为保真度等值集（命题 4）：	extbf{通信的距离极限是声学的，不是动机的}。据此把保护决策从「一个半径」
+改写为「一个要守住的保真度等级」，给出 85 / 145 / 170 / 200 m 四档带宽各自保住的保真度。
+
+\keywords{配对回放设计 \quad 复合保真度 \quad 删失潜伏期 \quad 通信有效性指数 \quad 可识别性}
+\end{abstract}
+
+\newpage
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\newpage
+\pagestyle{mainmatterstyle}
+\setcounter{page}{1}
+
+\input{sections_zh/intro}
+\input{sections_zh/data}
+\input{sections_zh/q1}
+\input{sections_zh/q2}
+\input{sections_zh/q3}
+\input{sections_zh/q4}
+\input{sections_zh/discussion}
+\input{sections_zh/conclusion}
+
+\footnotesize
+\begin{thebibliography}{9}
+\bibitem{ref1} Pichegru, L., et al. (2012). Behavioural inertia places a top marine predator at
+risk from environmental change. \textit{Marine Biology}, 159: 1191--1200.
+\bibitem{ref2} Favaro, L., et al. (2016). Vocal individuality cues in the African penguin.
+\textit{Bioacoustics}, 25(2): 155--171.
+\bibitem{ref3} Thiebault, A., et al. (2019). Seabird acoustic communication at sea.
+\textit{Scientific Reports}, 9: 12445.
+\bibitem{ref4} Liang, K.-Y., Zeger, S. L. (1986). Longitudinal data analysis using generalized
+linear models. \textit{Biometrika}, 73(1): 13--22.
+\bibitem{ref5} McNemar, Q. (1947). Note on the sampling error of the difference between correlated
+proportions. \textit{Psychometrika}, 12(2): 153--157.
+\bibitem{ref6} Stuart, A. (1955). A test for homogeneity of the marginal distributions in a two-way
+classification. \textit{Biometrika}, 42(3/4): 412--416.
+\bibitem{ref7} Efron, B., Tibshirani, R. (1994). \textit{An Introduction to the Bootstrap}.
+Chapman \& Hall/CRC.
+\bibitem{ref8} Royston, P., Parmar, M. K. B. (2013). Restricted mean survival time.
+\textit{BMC Medical Research Methodology}, 13: 152.
+\end{thebibliography}
+
+\newpage
+\appendix
+\section{可复现性与数据说明}
+\input{sections_zh/appendix}
+
+\end{document}
