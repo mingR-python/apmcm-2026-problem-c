@@ -1,0 +1,263 @@
+\section{Problem 4: communication effectiveness and conservation}\label{sec:q4}
+
+\subsection{A product of two necessary conditions}\label{sec:q4-form}
+
+The problem asks for an index that combines signal fidelity, response-combination probabilities and
+context, with an explicit functional form and an ecological reading of the weights. We define the
+Communication Effectiveness Index
+\begin{equation}\label{eq:cei}
+  \boxed{\;\mathrm{CEI}(d \mid t, c) \;=\; F_t(d)\;\times\;P_{\mathrm{recruit},t}(c)\;}
+\end{equation}
+where $F_t(d)$ is the composite fidelity of call type $t$ at distance $d$ from
+Section~\ref{sec:q2}, and $P_{\mathrm{recruit},t}(c)$ is the probability that a bird approaches or
+vocalises, obtained from the recruitment model of Appendix~A.4 at the reference distance
+$d_0=50$~m.
+
+Three decisions are embedded in this definition, and each is a statement about the data.
+
+\emph{Multiplication, not addition.} A weighted sum $w_1F+w_2P$ allows compensation: a signal that
+cannot be heard ($F=0$) played in a context where birds are eager ($P=1$) would score the same as an
+audible signal in an indifferent context. Multiplication encodes two necessary conditions --- an
+inaudible signal cannot recruit, and an unwilling bird will not recruit --- and rules out the
+compensating cases.
+
+\emph{The behavioural factor at a reference distance.} Recruitment gives a distance coefficient of
+1.46 (0.74--2.90) and any-response 0.90 (0.48--1.72); neither differs from one. The index
+accordingly evaluates the behavioural factor at $d_0=50$~m and assigns the distance dependence to
+fidelity, which is measured directly on the signal and varies by a factor of 1.8--3.4 over the same
+interval. Proposition~
+\ref{prop:calib} states the consequence exactly.
+
+\emph{Context inside $P$, not as a separate multiplier.} The recruitment model conditions on
+context, so a further context factor would count it twice.
+
+The residual baseline is small and can be bounded. Under controls the recruitment event occurs in
+1.7\% of trials, against 44.7\% under flat calls at 50~m. The index therefore measures the
+opportunity for call-mediated recruitment with a baseline of about one part in twenty-five; the
+attributable fraction is $1-0.017/0.447=0.96$, and a version of the index based on the excess
+recruitment $\Delta P=P_{\text{call}}-P_{\text{control}}$ rescales every value by 0.96 without
+reordering call types.
+
+\begin{prop}{separation of the index}\label{prop:calib}
+Suppose $P_{\mathrm{recruit},t}(c)$ does not depend on distance. Then
+$\mathrm{CEI}(d)=P_t\,F_t(d)$, and for any $\kappa>0$
+\begin{equation}
+  \{d:\mathrm{CEI}(d)\geq\kappa\}=\{d:F_t(d)\geq\kappa/P_t\}.
+\end{equation}
+Consequently the level sets of the index are the fidelity contours, the effective radius at index
+level $\kappa$ equals $d^*(\kappa/P_t)$, and the index orders distances and call types exactly as
+fidelity does. Calibrating the index threshold per call type at a common fidelity level,
+$\kappa_t=\tau P_t$, makes the index radius coincide with $d^*(\tau)$.
+\end{prop}
+\begin{proofsketch}
+Multiplication by the positive constant $P_t$ preserves the order on $d$; the two sets are the same
+set after dividing by $P_t$. The per-type calibration $\kappa_t=\tau P_t$ gives
+$\kappa_t/P_t=\tau$.
+\end{proofsketch}
+
+The per-type calibration is not cosmetic. A common absolute threshold would require a different
+fidelity from each call type, because the $P_t$ differ; the consequence would be that a call type
+with a higher recruitment probability buys a longer radius at the same physical fidelity, which is
+not a property of the channel.
+
+\subsection{Components and the ecological reading of the weights}\label{sec:q4-weights}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Components of the index and their ecological interpretation.}\label{tab:q4-weights}
+  \small
+  \begin{tabular}{llll}
+    \toprule
+    Component & What it preserves & Ecological reading & Weight \\
+    \midrule
+    $r_{\mathrm{s}}$ & time--frequency structure & identity of the caller & 1/3 (0.35 under PCA) \\
+    $r_{\mathrm{a}}$ & spectral envelope & timbre and body size & 1/3 (0.35 under PCA) \\
+    $r_{\mathrm{e}}$ & temporal fluctuation & rhythm and pulse pattern & 1/3 (0.30 under PCA) \\
+    $P_{\mathrm{recruit}}$ & approach or vocalisation & willingness to join & multiplier, not a weight \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The equal weights are the neutral choice and they are not innocent: the spectrogram and
+amplitude-spectrum correlations agree at $r=0.81$--$0.97$, so equal weighting places two thirds of
+the weight on one effective dimension. The first principal component gives normalised weights of
+about 0.35, 0.35 and 0.30, close enough to equal that the two composites produce similar curves; we
+keep equal weights as the baseline and report the principal-component alternative in the
+sensitivity analysis. The envelope correlation is the only substantially independent component, it
+starts lowest (0.65 at 4~m), it declines steepest, and by Proposition~\ref{prop:weight} it is the
+only component whose weight can reorder the call types. It is therefore the parameter that carries
+the index's structural uncertainty, and Section~\ref{sec:q4-sens} sweeps it over its full range.
+
+\subsection{Effective communication radius}\label{sec:q4-radius}
+
+By Proposition~\ref{prop:calib} the radius is a fidelity contour. We report the three recognition
+tiers of Table~\ref{tab:q2-thresholds}, each with its index level $\kappa_t=\tau P_t$ and with the
+model-family range of Table~\ref{tab:q2-models}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Effective radius (m) at each recognition tier. The index threshold is
+  $\kappa_t=\tau P_t$; brackets give the model-family range across the five specifications of
+  Table~\ref{tab:q2-models}.}\label{tab:q4-radius}
+  \small
+  \begin{tabular}{lcrrrr}
+    \toprule
+    Criterion & $\tau$ & $\kappa_t$ (f/m/t) & flat & mod & tv \\
+    \midrule
+    Potential & 0.5 & .22/.22/.28 & 84.7 [85, 89] & 144.6 [135, 151] & 169.7 [151, 185] \\
+    Recognition & 0.6 & .27/.26/.33 & 62.6 [58, 62] & 109.2 [91, 114] & 141.2 [96, 149] \\
+    Reliable & 0.7 & .31/.31/.39 & 35.4 [34, 39] & 77.7 [57, 80] & 79.3 [52, 101] \\
+    \midrule
+    Half of $F(50)$ & .32/.38/.36 & .14/.17/.20 & 148.4 & 190.9 & 219.3 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Three numbers organise the table. The potential-recognition radius is 85~m for flat calls, 145~m
+for modulated and 170~m for two-voice, and the ordering survives every threshold and every model
+family with one exception: at the strictest tier a flexible spline places modulated 4~m ahead of
+two-voice on radii of about 50~m. Second, the model-family spread is widest for two-voice calls
+(151--185~m at $\tau=0.5$) and narrowest for flat (85--89~m), because the two-voice fidelity curve
+has the longest plateau and the position of the plateau determines the crossing. Third, the
+half-of-reference row corresponds to fidelity levels of 0.32--0.38, below the potential-recognition
+tier, and its radii are therefore larger.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.42\textwidth]{figs/fig7_cei.png}
+  \caption{Communication effectiveness index against distance. Bands: block bootstrap over the 30
+  propagation blocks; the recruitment term is a constant by Proposition~\ref{prop:calib}.}\label{fig:q4-cei}
+\end{figure}
+
+\subsection{Expected number of responders}\label{sec:q4-expected}
+
+The second output the problem permits is the expected number of responding individuals. Let $p(n)$
+be the empirical distribution of group size (139 experiments; median 8, interquartile range 3--15,
+mean 10.75, maximum 40). Then
+\begin{equation}\label{eq:expected}
+  \E[N_{\mathrm{resp}}\mid d] \;=\; \rho \sum_{n} p(n)\; n\; P_{\mathrm{any}}(n,d),
+\end{equation}
+where $\rho$ is the fraction of individuals in a responding group that participate. The
+probability here is that of \emph{any} response, not of recruitment: the index asks how strong the
+channel is and uses the narrower recruitment event, whereas the responder count asks how many birds
+arrive and keeps the broader event. The data contain no individual marks, so $\rho$ is not
+identifiable and is treated as a sensitivity parameter.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Expected number of responders at $\rho=1$, with the linear scaling for $\rho=0.5$ and
+  $0.25$.}\label{tab:q4-expected}
+  \small
+  \begin{tabular}{lrrrrrr}
+    \toprule
+    & \multicolumn{3}{c}{$\rho=1$} & \multicolumn{3}{c}{$\rho=0.5$} \\
+    \cmidrule(lr){2-4}\cmidrule(lr){5-7}
+    Distance (m) & flat & mod & tv & flat & mod & tv \\
+    \midrule
+    50 & 4.32 & 5.01 & 5.70 & 2.16 & 2.50 & 2.85 \\
+    100 & 4.16 & 4.84 & 5.52 & 2.08 & 2.42 & 2.76 \\
+    150 & 4.06 & 4.74 & 5.43 & 2.03 & 2.37 & 2.72 \\
+    200 & 3.99 & 4.67 & 5.35 & 2.00 & 2.34 & 2.68 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Two properties follow from the algebra. $\rho$ enters linearly, so it rescales every entry without
+changing the ordering of call types; the ratio two-voice to flat is 1.32 at every distance and every
+$\rho$. And the distance profile is flat, because the response probability is: the point estimate
+implies a 7\% decline from 50 to 200~m, and the coefficient interval admits anything from a
+two-thirds decline to a 1.7-fold increase. The one quantity the responder count adds is the level:
+a typical playback recruits four to six individuals out of a group whose median size is eight.
+
+\subsection{Scenarios and sensitivity}\label{sec:q4-sens}
+
+The index threshold is held at its baseline value and the perturbation is applied to the left-hand
+factor, so that each row of Table~\ref{tab:q4-scen} answers: how far does an effective radius reach
+if the signal is weakened in this way?
+
+\begin{table}[htbp]
+  \centering
+  \caption{Effective radius (m) under six perturbations.}\label{tab:q4-scen}
+  \small
+  \begin{tabular}{lrrr}
+    \toprule
+    Scenario & flat & mod & tv \\
+    \midrule
+    Baseline, potential recognition & 84.7 & 144.6 & 169.7 \\
+    Recognition threshold $0.5\to0.6$ & 62.6 & 109.2 & 141.2 \\
+    Recognition threshold $0.5\to0.7$ & 35.4 & 77.7 & 79.3 \\
+    Correlations $-5$ percentage points & 78.4 & 136.0 & 161.7 \\
+    Correlations $-20$ percentage points & 54.2 & 101.3 & 134.9 \\
+    Noise $+3$ dB (fidelity $-0.10$) & 62.6 & 109.2 & 141.2 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.52\textwidth]{figs/fig8_scenarios.png}
+  \caption{Effective radii under the scenarios of Table~\ref{tab:q4-scen}.}\label{fig:q4-scen}
+\end{figure}
+
+Four readings. First, the recognition threshold is the most consequential single choice: moving from
+0.5 to 0.7 shortens the two-voice radius from 170 to 79~m, a 53\% reduction. Second, the ordering of
+call types is invariant across all six rows --- two-voice first, flat last --- which follows from
+Proposition~\ref{prop:weight} applied to the weighting, not to the level. Third, a 20
+percentage-point reduction in correlation costs 36\% of the flat radius and 21\% of the two-voice
+radius, so call types differ in their vulnerability as well as in their reach, and the ranking of
+vulnerability is the reverse of the ranking of reach. Fourth, the last row coincides with the
+second by construction: a uniform drop of 0.10 in fidelity is the same perturbation as a rise of
+0.10 in the threshold, so the noise scenario and the threshold scenario are one statement written
+in two currencies.
+
+\subsection{Conservation recommendations}\label{sec:q4-rec}
+
+By Proposition~\ref{prop:calib} the management decision is not a distance but a protected fidelity
+level, and the two are linked by the fidelity curve. Table~\ref{tab:q4-buffer} gives the fidelity
+each call type retains at four candidate buffer widths.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Fidelity retained at four buffer widths, by call type.}\label{tab:q4-buffer}
+  \small
+  \begin{tabular}{lrrrr}
+    \toprule
+    Buffer (m) & $F_{\text{flat}}$ & $F_{\text{mod}}$ & $F_{\text{tv}}$ & Protected tier \\
+    \midrule
+    85 & 0.50 & 0.67 & 0.69 & potential recognition for all three \\
+    145 & 0.33 & 0.50 & 0.59 & potential recognition for mod and tv \\
+    170 & 0.28 & 0.43 & 0.50 & potential recognition for tv only \\
+    200 & 0.24 & 0.36 & 0.41 & between potential and reliable for tv \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The recommendations follow from it.
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \textbf{85~m is the minimum standard.} At this width all three call types retain potential
+        recognisability. Flat calls are the binding constraint: they are the first to fall below
+        0.5, at 85~m, and they decline fastest, reaching 0.24 at 200~m.
+  \item \textbf{170~m protects the two-voice channel} at the potential-recognition level, with
+        modulated calls at 0.43 and flat at 0.28. This is the width to recommend when the objective
+        is to preserve the channel that carries the most information (second fundamental, no
+        degeneration at the plateau).
+  \item \textbf{200~m preserves fidelity 0.41 for two-voice and 0.36 for modulated, below the
+        potential-recognition tier for every call type.} We report it because the problem asks to
+        relate the index to protection, and because it is the largest distance at which the
+        playback design itself observed responses (maximum 200~m). A buffer of 200~m is a margin
+        above the 170~m threshold, not the distance at which communication is preserved.
+  \item \textbf{A 3~dB limit on vessel noise in the 0.5--2~kHz band.} The first fundamental of all
+        three types lies between 221 and 334~Hz and the 75th percentile of the spectral energy near
+        1.1~kHz, so this band carries the signal and most of the engine noise. Under the scenario
+        of Table~\ref{tab:q4-scen} a 3~dB rise costs 26\% of the flat radius and 17\% of the
+        two-voice radius.
+  \item \textbf{A monitoring metric.} The spectrogram correlation of two-voice calls at 128~m
+        (0.740) is the most sensitive available indicator of long-range change. Tracking it tests
+        the assumption that matters first.
+\end{enumerate}
+
+The scope of these numbers is a single site, a single season and 139 paired trials. A buffer derived
+from this index preserves the \emph{opportunity} for acoustic contact; it does not guarantee that
+recruitment succeeds, because the link from acoustic contact to recruitment success is not
+measured.

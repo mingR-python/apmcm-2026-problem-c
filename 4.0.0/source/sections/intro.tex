@@ -1,0 +1,90 @@
+\section{Introduction}
+
+\subsection{Background}
+
+The African penguin (\textit{Spheniscus demersus}) is listed as critically endangered, and its
+population decline has been linked to the spatial mismatch between breeding colonies and the
+location of prey. At sea, penguins forage in groups and use vocal signals to maintain contact,
+coordinate diving and recruit conspecifics to feeding aggregations. Sound carries over hundreds of
+metres in the shallow coastal water where these birds forage, which makes acoustics the plausible
+channel for group-level coordination. A conservation programme that wishes to reduce acoustic
+disturbance therefore needs three connected quantities \cite{ref1,ref2,ref3}: the acoustic
+structure that carries identity and intent, the distance over which that structure survives, and
+the probability that a bird acts on a signal once it is audible.
+
+The problem supplies exactly these three bodies of evidence and asks for the connection. Acoustic
+measurements describe what the calls look like; propagation recordings describe how the signal
+degrades with distance; playback experiments describe how often penguins react. The connection is
+not a stack of three models. It requires deciding what counts as hearing, what counts as
+responding, and how the two combine into a number that can size a protected buffer.
+
+\subsection{Problem restatement}
+
+We answer four linked questions.
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item Characterise the three call types (flat, modulated, two-voice) using the supplied acoustic
+        measurements; identify which features separate them; build a classifier and use at least two
+        nonparametric tests; name the key acoustic indicators that later questions carry forward.
+  \item Fuse the three propagation correlations into a fidelity measure of distance; fit degradation
+        models for each call type; define a graded threshold scheme; estimate the effective range
+        under two criteria with uncertainty ranges; and analyse sensitivity to thresholds, weights
+        and model families.
+  \item Analyse the playback experiments: compare natural calls with controls, relate response to
+        context, call type, distance and group size within one modelling framework, describe the
+        distribution of the eight response combinations, model response latency, and produce a
+        numerical table for representative conditions.
+  \item Combine fidelity and recruitment into one communication-effectiveness index; state its
+        functional form and the ecological reading of its weights; use it to estimate an effective
+        radius or an expected number of responders; translate the result into conservation advice.
+\end{enumerate}
+
+\subsection{Results and contributions}
+
+We state the four results first and develop them in
+Sections~\ref{sec:q1}--\ref{sec:q4}.
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=3pt]
+  \item \textbf{The call types differ in spectral placement, and only the structural indicators
+        identify them.} Peak frequency separates the classes after Holm correction, the first
+        fundamental and the median frequency do not, and a classifier restricted to continuous
+        descriptors reaches a macro-$F_1$ of 0.458. The macro-$F_1$ of 0.952 obtained with the
+        structural indicators admitted is a statement about the definitions of the classes, and we
+        prove it: the presence of a second fundamental is a deterministic function of the call
+        type (Proposition~\ref{prop:leak}).
+
+  \item \textbf{Fidelity is monotone in distance and the ordering of call types is exact at the
+        top and bottom of the range.} Flat calls are last at every threshold and in every model
+        family; two-voice calls lead modulated calls at every threshold and in every family except
+        a flexible spline at the strictest threshold, where the margin is $-4$ m on radii of about
+        50 m. The lead ranges from 0 to 35 m, and we give the exact condition under which a
+        weighting could reverse it (Proposition~\ref{prop:weight}).
+
+  \item \textbf{The playback design, not the response rate alone, identifies the behavioural
+        effect.} The paired McNemar odds ratio is 37.0; the pooled comparison of the same data
+        gives 12.4. The gap is the value of the design. Within the valid range, response depends on
+        call type and on group size and not on distance; the full-sample estimate disagrees because
+        six trials at 5~m, three of them controls, responded.
+
+  \item \textbf{Communication effectiveness separates into an acoustic and a behavioural factor,
+        and only the acoustic factor varies with distance.} We define
+        $\mathrm{CEI}(d)=F_t(d)P_{\mathrm{recruit},t}$ and prove that its level sets are the
+        fidelity contours (Proposition~\ref{prop:calib}). The management consequence is direct:
+        the distance at which communication fails is the distance at which the signal fails, so the
+        lever is noise, not motivation. The resulting buffer-width table replaces a single
+        recommended radius.
+\end{enumerate}
+
+The analysis is organised so that every number has one provenance. Problem~1 returns three
+spectral indicators and the statement that the call types differ along the frequency axis.
+Problem~2 returns the fidelity surface $F_t(d)$ built from all three propagation metrics.
+Problem~3 returns the recruitment probability $P_{\mathrm{recruit}}(d\mid c,t)$ and the latency
+distribution. Problem~4 multiplies the first two and reads the radii off the result. No
+``combined'' model blurs the provenance of any number.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.80\textwidth]{figs/fig0_route.png}
+  \caption{Technical route. Three data sources feed three analyses that are combined into one
+  index and translated into conservation advice.}\label{fig:route}
+\end{figure}

@@ -1,0 +1,76 @@
+\section{Uncertainty and applicability}\label{sec:discussion}
+
+\subsection{Four layers of uncertainty}
+
+The intervals in Sections~\ref{sec:q3} and~\ref{sec:q4} are the narrowest of four layers.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Four layers of uncertainty, their magnitude, and how each is handled.}\label{tab:uncertainty}
+  \small
+  \begin{tabular}{p{2.5cm}p{5.0cm}p{5.4cm}}
+    \toprule
+    Layer & Magnitude & Treatment \\
+    \midrule
+    Sampling (blocks) & two-voice radius $\pm3$~m by block bootstrap & block bootstrap over 30 blocks, not rows \\
+    Model family & two-voice radius 151--185~m at $\tau=0.5$; 52--101~m at $\tau=0.7$ & reported as a range over five specifications \\
+    Threshold and weights & radius 170 $\to$ 79~m as $\tau$ moves 0.5 $\to$ 0.7; 12--79~m under envelope weight 0.5 & full sensitivity table, Section~\ref{sec:q2-sens} \\
+    Definition of outcomes & any-response count 108 $\to$ 112 across S1--S3 & definitional sensitivity, Table~\ref{tab:defsens} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The ordering is the result. The sampling layer --- the only one that conventional reporting carries ---
+is an order of magnitude below the others: a two-voice radius of $169.7\pm3$~m is arithmetically
+right and substantively wrong, because the same radius is 151--185~m across curve families and
+79--170~m across protected tiers.
+
+\subsection{What the data determine}
+
+Four statements survive every sensitivity analysis.
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item Natural calls elicit far more responses than controls, by a factor between 13 and 37
+        depending on the matching used, and the paired design is what makes the larger figure
+        visible.
+  \item The response-combination distribution differs between call and control, with no control
+        trial producing approach.
+  \item Group size is negatively associated with response after adjustment (OR 0.94 per bird), a
+        sign incompatible with independent individual responding.
+  \item Flat calls have the shortest effective range at every threshold and in every model family,
+        and two-voice calls are never worse than modulated calls by more than 4~m.
+\end{enumerate}
+
+Two quantities are specification-dependent, and we report the specification.
+
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item The two-voice margin over modulated runs from 0 to 35~m across curve families and from 0 to
+        157~m across envelope weights; its sign is invariant.
+  \item The distance coefficient is 0.90 over the valid range, 0.49 on the full sample and 0.46 with
+        date fixed effects (Appendix~A.3). The index uses none of them, because recruitment enters at
+        a reference distance.
+\end{itemize}
+
+\subsection{Applicability}
+
+Four properties of the design set the domain of the conclusions.
+
+The observation window is not recorded; $W=60$~s is the upper bound of the duration field and
+exceeds the largest observed latency, and the sensitivity over 48--120~s bounds its influence. Nine
+zero latencies are excluded from the latency model as immediate responses; including them as an atom
+moves the conditional median by 0.2~s. The propagation data support about 46 effective observations
+per distance, which the block bootstrap carries through. Playback stops at 200~m while the index is
+evaluated to 256~m, so radii beyond 200~m rest on the propagation data alone. All data are from one
+site and one season.
+
+\subsection{What the index measures}
+
+The index orders distances and call types correctly, and by Proposition~\ref{prop:calib} the
+ordering is carried by fidelity alone. The operational reading is direct: lowering noise raises the
+index at every distance, and behavioural readiness does not compensate for lost signal --- the
+ecological content of the product form.
+
+Calibrating the index to conservation outcomes requires a playback design that follows acoustic
+condition through to recruitment success and reproductive output. Three measurements construct it:
+an explicit observation window, individual marks, and a propagation measurement attached to each
+playback trial.

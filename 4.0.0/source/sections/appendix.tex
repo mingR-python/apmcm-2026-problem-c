@@ -1,0 +1,156 @@
+\subsection*{A.1 Reproduction}
+
+All results are deterministic given the seeds. The pipeline has three scripts.
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \texttt{q1\_q2.py} --- descriptive statistics, Kruskal--Wallis and Mann--Whitney tests
+        with Holm correction, repeated stratified five-fold cross-validation, date-holdout
+        validation, isotonic projection, the four curve families, bootstrap intervals and the
+        Weibull comparisons of Problem~2. Seed 2026.
+  \item \texttt{generate.py} --- paired McNemar tests, GEE models on the valid range, the
+        eight-combination permutation test, the two-part AFT model, the nine-row prediction table,
+        CEI curves and radii, expected responders and the scenario analysis. Block bootstrap: 1000
+        resamples of the 30 blocks; combination permutation: 5000 swaps.
+  \item \texttt{make\_figs.py} --- the nine figures.
+\end{enumerate}
+
+Environment: Python 3.14 with numpy 2.5, pandas 3.0, matplotlib 3.11 and statsmodels 0.15 for the
+GEE and AFT fits; XeLaTeX for typesetting. Total runtime under five minutes.
+
+\subsection*{A.2 Data and code availability}
+
+The data are those distributed with the 2026 APMCM Problem C and archived by the problem setters in
+the public Zenodo record cited in the problem statement. No external data were used. The scripts
+read only the nine correlation files, Data01 and Data02 from the supplied archive, and are provided
+with the intermediate result tables as supplementary material, so every number in this paper can be
+regenerated exactly.
+
+\subsection*{A.3 Specification sensitivity for the distance coefficient}
+
+Three defensible specifications give three different distance coefficients, and the spread is the
+reason the behavioural factor does not carry the distance dependence of the index.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Distance coefficient (odds ratio per $e$-fold) under three specifications, with the
+  call-type odds ratios each specification implies.}\label{tab:date-adj}
+  \small
+  \begin{tabular}{lrrrrr}
+    \toprule
+    Specification & $n$ & distance OR [95\% CI] & flat & mod & tv \\
+    \midrule
+    Valid range, no date adjustment (primary) & 269 & 0.90 [0.48, 1.72] & 14.9 & 19.8 & 26.3 \\
+    Full sample, no date adjustment & 278 & 0.49 [0.29, 0.83] & 13.8 & 16.3 & 22.4 \\
+    Valid range, date fixed effects & 269 & 0.46 [0.23, 0.93] & 16.5 & 56.2 & 43.5 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+All three rows include call type, log distance, group size and context; they differ in the sample
+(the valid range of 20--200~m as against all trials) and in whether recording date enters as a fixed
+effect. Two features of Table~\ref{tab:date-adj} carry the argument. The distance coefficient moves by a
+factor of two between the first two rows, and the move is attributable to nine trials at
+$\leq10$~m; between the first and third rows it moves by the same factor for an unrelated reason,
+namely twelve date indicators that absorb part of the between-experiment variation in distance.
+A coefficient whose value changes by a factor of two across equally defensible adjustments is not
+used to compute a radius.
+
+The date-adjusted call-type ratios also change the ordering: modulated (56.2) exceeds two-voice
+(43.5), and the intervals overlap almost completely (16.5--191.3 and 13.9--136.2). One date
+contributes two-voice trials only, so the adjusted fit compares call types within dates at the cost
+of substantial within-type information. The consequence is stated in
+Section~\ref{sec:discussion}: the two-voice lead over modulated is a property of the fidelity
+curve, and the behavioural data do not order the two.
+
+\subsection*{A.4 The recruitment model behind the index}
+
+The index of Equation~\eqref{eq:cei} uses the recruitment event (approach or vocalisation), fitted
+with the same estimating equations over the valid range.
+
+\begin{table}[htbp]
+  \centering
+  \caption{GEE for recruitment (approach or vocalisation). $n=269$, 139 clusters.}\label{tab:gee-recruit}
+  \small
+  \begin{tabular}{lrrr}
+    \toprule
+    Term & OR & 95\% CI & $p$ \\
+    \midrule
+    flat vs control & 48.07 & 13.78--167.73 & $<0.001$ \\
+    mod vs control & 46.50 & 13.68--158.12 & $<0.001$ \\
+    tv vs control & 73.31 & 21.07--255.02 & $<0.001$ \\
+    $\log$ distance (per $e$-fold) & 1.464 & 0.740--2.897 & 0.274 \\
+    Group size (per bird) & 0.943 & 0.895--0.994 & 0.028 \\
+    Context: commuting vs after & 0.812 & 0.339--1.945 & 0.640 \\
+    Context: searching vs after & 2.740 & 0.895--8.387 & 0.078 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The recruitment odds ratios (48, 47, 73) are much larger than the any-response ratios (15, 20, 26)
+because the event is rarer under control: 1.7\% of control trials recruit against 44.7\% of flat
+call trials at 50~m. That rarity is what makes the recruitment event the right factor for the
+index: it is nearly exclusive to natural calls. The distance term is again indistinguishable from
+one, and the group-size term keeps the sign and the magnitude of the any-response model.
+
+A falling any-response rate and a flat recruitment rate are compatible, and the compatibility is an
+identity rather than an approximation. Write $R=H\lor V\lor A$ for any response and
+$\mathrm{REC}=A\lor V$ for recruitment. The two differ by the heads-up trials that carry neither
+vocalisation nor approach, and those events are disjoint:
+\begin{equation}
+  R=\mathrm{REC}\uplus H_{\mathrm{only}},\qquad H_{\mathrm{only}}=H\wedge\neg V\wedge\neg A,
+  \qquad \Pr(R)=\Pr(\mathrm{REC})+\Pr(H_{\mathrm{only}}).
+\end{equation}
+If $\Pr(\mathrm{REC})$ does not move with distance while $\Pr(R)$ falls, the fall is carried by
+$H_{\mathrm{only}}$. Fitting the five events separately resolves the mechanism
+(Table~\ref{tab:components}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Distance coefficient (odds ratio per $e$-fold) for the response events, same specification
+  as Table~\ref{tab:date-adj}, full sample.}\label{tab:components}
+  \small
+  \begin{tabular}{llrrrr}
+    \toprule
+    Event & Definition & OR & 95\% CI & $p$ & Events \\
+    \midrule
+    Any response $R$ & $H\lor V\lor A$ & 0.49 & 0.29--0.83 & 0.008 & 108 \\
+    Recruitment $\mathrm{REC}$ & $A\lor V$ & 0.87 & 0.53--1.44 & 0.593 & 85 \\
+    Heads-up only $H_{\mathrm{only}}$ & $H\wedge\neg V\wedge\neg A$ & 0.42 & 0.24--0.73 & 0.002 & 23 \\
+    Approach $A$ & any approach & 0.51 & 0.26--1.00 & 0.049 & 23 \\
+    Vocalisation $V$ & any net increase & 1.16 & 0.65--2.07 & 0.624 & 81 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The decline of $R$ is carried by the heads-up component, and approach declines on its own;
+vocalisation is the one component that does not decline. Because vocalisation accounts for 81 of the
+85 recruitment events it holds recruitment flat even though the approach component of recruitment
+falls. Distance therefore acts on heads-up and on approach, not on vocalisation, and the flat
+recruitment term is what lets the index assign its distance dependence to fidelity
+(Proposition~\ref{prop:calib}).
+
+\subsection*{A.5 Software and source code}
+
+Software: Python 3.14 with numpy 2.5, pandas 3.0, matplotlib 3.11 and statsmodels 0.15; XeLaTeX for
+typesetting.
+
+The complete source code is provided in the supplementary archive submitted with this paper, as
+required by the submission specification.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Source files in the supplementary archive.}\label{tab:code}
+  \small
+  \begin{tabular}{llrl}
+    \toprule
+    File & Produces & Lines & Random seed \\
+    \midrule
+    \texttt{q1\_q2.py} & Problems 1 and 2, Figure 1--2 & 473 & 2026 \\
+    \texttt{generate.py} & Problems 3 and 4, all result tables & 427 & fixed \\
+    \texttt{make\_figs.py} & Figures 1--9 & 232 & fixed \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The scripts read only the data files distributed with the problem and write plain CSV tables, so
+every number in this paper regenerates without any private dependency.

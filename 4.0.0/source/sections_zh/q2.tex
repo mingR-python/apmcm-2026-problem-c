@@ -1,0 +1,170 @@
+\section{问题 2：传播、保真度与有效距离}\label{sec:q2}
+
+\subsection{由三种相关性得到一个保真度指数}
+
+每类叫声提供三条相对 1 m 参考录音的相关系数序列——频谱图、幅度谱、包络——覆盖 4 至 256 m 的
+七个距离。题目要求三者联合进入，故定义
+\begin{equation}\label{eq:fidelity}
+  F_t(d) \;=\; \sum_{m} w_m\, r_{m,t}(d),
+  \qquad \sum_m w_m = 1,
+\end{equation}
+以等权为基线，并把七个距离均值用保序回归投影到非增序列上。该投影是使反函数 $F^{-1}$ 有定义的
+最小信息损失；第~\ref{sec:q2-sens} 节的四个参数族则放松这一约束。由于每个 $r$ 都是相关系数，
+$F\in[0,1]$ 无需另行归一化，尺度由数据本身锚定：4 m 处三类都落在 0.63--0.92 之间。
+
+三种分量不是独立证据。频谱图与幅度谱在每个类型内的相关为 $r=0.81$--$0.97$，三者的第一主成分
+解释 73.5--85.2\% 的方差，载荷为 $(0.35,0.35,0.30)$。等权因此把三分之二的权重压在一个有效
+维度上——这正是称之为「中性」而非「信息均衡」的理由。包络是唯一的实质独立分量，而
+第~\ref{sec:q2-sens} 节将证明，它也是唯一能翻转排序的分量。
+
+\input{sections_zh/q2_rawtable}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.44\textwidth]{figs/fig2_fidelity.png}
+  \caption{复合保真度随距离的变化，两条虚线为两个焦点阈值。原始均值在近距离非单调（modulated
+  与 two-voice 从 4 m 到 8 m 上升），保序投影消除了这一起伏。}\label{fig:q2-fidelity}
+\end{figure}
+
+在任何拟合之前有三件结构事实。其一，三类在 32 m 以内近乎持平。其二，64 至 256 m 之间下降为
+原来的四分之一，其中 two-voice 在 128 m 保留最多（0.654，modulated 0.553、flat 0.359）。其三，
+包络起点远低于另两条（4 m 处 0.65）而下降最陡，因而是三者中最严格的滤波器。
+
+\subsection{退化模型与阈值方案}
+
+题目要求为每类叫声单独建立退化模型。七个距离均值只给出七个点，故拟合三个族的四种规格：
+$\log_2$ 轴上的单调插值（主曲线，仅要求保真度不随距离上升）、对数距离上的二次样条、
+四参数 logistic 与三／四参数 Weibull。留一距离误差与相应半径见表~\ref{tab:q2-models}。
+
+\begin{table}[htbp]
+  \centering
+  \caption{按模型族的留一距离误差与两个焦点阈值下的有效距离。}\label{tab:q2-models}
+  \small
+  \begin{tabular}{llrrrr}
+    \toprule
+    类型 & 模型 & LOO 误差 & $\tau=0.5$ & $\tau=0.6$ & $\tau=0.7$ \\
+    \midrule
+    flat & 等距回归（主） & --- & 84.7 & 62.6 & 35.4 \\
+         & 二次样条 & 0.0373 & 87.6 & 57.7 & 34.2 \\
+         & logistic & 0.0179 & 84.9 & 60.9 & 39.0 \\
+         & Weibull（3 参数） & 0.0366 & 88.8 & 60.4 & 35.4 \\
+         & Weibull（4 参数） & 0.0256 & 86.2 & 61.9 & 38.9 \\
+    \midrule
+    mod  & 等距回归（主） & --- & 144.6 & 109.2 & 77.7 \\
+         & 二次样条 & 0.1124 & 134.6 & 91.2 & 56.6 \\
+         & logistic & 0.0342 & 145.9 & 113.5 & 79.8 \\
+         & Weibull（3 参数） & 0.0355 & 150.6 & 114.0 & 75.4 \\
+         & Weibull（4 参数） & 0.0392 & 150.0 & 113.9 & 75.8 \\
+    \midrule
+    tv   & 等距回归（主） & --- & 169.7 & 141.2 & 79.3 \\
+         & 二次样条 & 0.1697 & 151.2 & 95.5 & 52.4 \\
+         & logistic & 0.1388 & 179.8 & 147.1 & 101.4 \\
+         & Weibull（3 参数） & 0.1341 & 185.1 & 149.0 & 96.9 \\
+         & Weibull（4 参数） & 0.0415 & 185.1 & 149.0 & 96.9 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{三级识别方案。两个焦点判据加粗。}\label{tab:q2-thresholds}
+  \small
+  \begin{tabular}{llll}
+    \toprule
+    档位 & $\tau$ & 读法 & 角色 \\
+    \midrule
+    潜在识别 & \textbf{0.5} & 信号仍可与噪声区分 & \textbf{判据 1} \\
+    识别 & 0.6 & 需要费力才能还原模式 & 连续性参考 \\
+    可靠识别 & \textbf{0.7} & 无需费力即可还原模式 & \textbf{判据 2} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{有效距离}
+
+对主曲线求逆得 $d^*(\tau)=F_t^{-1}(\tau)$，在 $\log_2$ 轴上插值，并用对 30 个块的块自助法给出
+区间（表~\ref{tab:q2-ranges}）。
+
+\begin{table}[htbp]
+  \centering
+  \caption{按叫声类型与判据的有效距离（m）。方括号为对 30 个块的块自助法 95\% 区间。}\label{tab:q2-ranges}
+  \small
+  \begin{tabular}{lrrr}
+    \toprule
+    判据 & flat & mod & tv \\
+    \midrule
+    潜在识别，$\tau=0.5$ & 84.7 [80.5, 88.7] & 144.6 [134.5, 153.9] & 169.7 [167.3, 172.1] \\
+    识别，$\tau=0.6$ & 62.6 & 109.2 & 141.2 \\
+    可靠识别，$\tau=0.7$ & 35.4 [32.6, 37.9] & 77.7 [76.1, 79.5] & 79.3 [76.0, 82.5] \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+在潜在识别判据下次序明确、区间不重叠：two-voice 的传播距离是 flat 的两倍，modulated 居中。
+在可靠识别判据下，two-voice 与 modulated 收敛（79.3 与 77.7 m），在柔性样条下差异变号
+（$-4$ m）。穿越一切阈值与一切模型族而成立的次序是「flat 最后」；two-voice 对 modulated 的
+领先在每一族、每一档都不为负，幅度 0 至 35 m。
+
+远距离比较给出同一结论的量化版本。在 64--256 m 上按对数距离做梯形平均，得 0.576（tv）、
+0.528（mod）、0.372（flat）。128 m 处为 0.654、0.553、0.359；256 m 处 0.276、0.250、0.176。
+64 m 处 modulated 领先（0.757 对 0.721），可见 two-voice 的优势是\textbf{远场}性质：它对
+modulated 的领先从 128 m 的 0.10 收窄到 256 m 的 0.03。
+
+\subsection{敏感性：权重、阈值、模型族}\label{sec:q2-sens}
+
+\begin{table}[htbp]
+  \centering
+  \caption{三种融合权重下两个焦点阈值的有效距离（m）。}\label{tab:q2-sens}
+  \small
+  \begin{tabular}{llrrr}
+    \toprule
+    阈值 & 权重 & flat & mod & tv \\
+    \midrule
+    $\tau=0.5$ & 等权 & 84.7 & 144.6 & 169.7 \\
+               & 频谱图与幅度谱各 0.4 & 94.8 & 154.6 & 180.7 \\
+               & 包络 0.5 & 71.3 & 129.9 & 155.9 \\
+    \midrule
+    $\tau=0.7$ & 等权 & 35.4 & 77.7 & 79.3 \\
+               & 频谱图与幅度谱各 0.4 & 45.5 & 88.1 & 120.8 \\
+               & 包络 0.5 & 25.5 & 66.8 & \textbf{12.1} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+$\tau=0.7$ 的包络行是极端情形：把一半权重给包络，two-voice 的半径从 79 m 掉到 12 m 并翻转排序，
+因为 two-voice 的包络相关在 256 m 处最低（0.139，flat 0.170、mod 0.223），而它的频谱图相关最高
+（0.318）。于是「two-voice 传得最远」这句话对频谱类指标为真、对包络为假、对等权复合为真。
+
+这一翻转有闭式解，从而把一张表变成一个判据。
+
+\begin{prop}{临界包络权重}\label{prop:weight}
+记 $F_w = w\,r_{\mathrm{env}} + (1-w)(r_{\mathrm{spec}}+r_{\mathrm{amp}})/2$，在固定距离上令
+$\Delta_{\mathrm{env}}=r_{\mathrm{env}}^{A}-r_{\mathrm{env}}^{B}$、
+$\Delta_{sa}=\bigl[(r_{\mathrm{spec}}^{A}+r_{\mathrm{amp}}^{A})-(r_{\mathrm{spec}}^{B}+r_{\mathrm{amp}}^{B})\bigr]/2$。
+则 $F_w^{A}\geq F_w^{B}$ 当且仅当 $w\,(\Delta_{\mathrm{env}}-\Delta_{sa})\geq-\Delta_{sa}$；
+当 $\Delta_{\mathrm{env}}<\Delta_{sa}$ 时临界权重为
+\begin{equation}
+  w^{*}=\frac{\Delta_{sa}}{\Delta_{sa}-\Delta_{\mathrm{env}}},
+\end{equation}
+且 $w>w^{*}$ 时排序翻转。
+\end{prop}
+\begin{proofsketch}
+$F_w^A-F_w^B=\Delta_{sa}+w(\Delta_{\mathrm{env}}-\Delta_{sa})$。令其为零解出 $w^*$；差值的符号
+等于 $(w^*-w)(\Delta_{sa}-\Delta_{\mathrm{env}})$。
+\end{proofsketch}
+
+在 256 m 处，two-voice 对 modulated：$\Delta_{\mathrm{env}}=-0.084$、$\Delta_{sa}=0.0805$，故
+$w^{*}=0.489$——两类之间的次序在包络权重超过一半时完全由权重决定。对 flat 则 $w^{*}=0.842$。
+若按穿越距离而非单一距离评估，临界权重随阈值下降：$\tau=0.5$ 时 0.99、$0.6$ 时 0.67、
+$0.7$ 时 0.34，因为在更严的判据下穿越点移到了包络已经崩溃的距离。等权、频谱偏重与主成分三种
+权重都低于 0.34，因此在任何阈值下都保持 two-voice 的次序。
+
+第三个维度是模型族，表~\ref{tab:q2-models} 已给出代价：flat 在每一档阈值上四族相差不超过 4 m，
+modulated 不超过 16 m，two-voice 在 $\tau=0.5$ 处为 34 m、在 $\tau=0.7$ 处为 49 m。这一跨度
+远大于自助法区间（$\pm3$ m），所以 two-voice 半径的诚实陈述是模型族范围，而不是等距回归的点值。
+
+\subsection{交接给问题 4}
+
+问题 4 需要与回放设计同一距离网格上的保真度曲面。我们交出等权复合在 4、8、16、32、64、128、
+256 m 上的 $F_t(d)$，并附三条使用约束：4--32 m 的取值近乎持平且排序随距离改变；two-voice 的远场
+优势属于频谱类指标而不属于包络；模型族跨度大于抽样区间，因此半径以区间形式给出。

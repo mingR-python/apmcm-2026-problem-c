@@ -1,0 +1,385 @@
+\section{Problem 3: behavioural response to playback}\label{sec:q3}
+
+\subsection{The paired comparison}\label{sec:q3-overall}
+
+Natural calls produce a response in 64.8\% of trials and controls in 12.9\%
+(Table~\ref{tab:q3-rates}). The gap is not uniform across behaviours: it is smallest for heads-up
+(39.6\% against 9.4\%) and largest for approach, where no control trial produced a single approach
+(16.5\% against 0\%).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Response rates by outcome and stimulus ($n=139$ per group), with Wilson 95\% confidence
+  intervals.}\label{tab:q3-rates}
+  \small
+  \begin{tabular}{lrrrr}
+    \toprule
+    Outcome & Call $n$ (\%) & 95\% CI & Control $n$ (\%) & 95\% CI \\
+    \midrule
+    Any response & 90 (64.8) & 56.4--72.4 & 18 (12.9) & 8.4--19.5 \\
+    Heads-up & 55 (39.6) & 31.8--47.9 & 13 (9.4) & 5.6--15.4 \\
+    Vocalisation & 76 (54.7) & 46.4--62.8 & 5 (3.6) & 1.6--8.2 \\
+    Approach & 23 (16.5) & 11.3--23.6 & 0 (0.0) & 0.0--2.7 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Because the design is paired, the test compares discordant pairs \cite{ref5}. For any response,
+74 pairs favour the call and 2 favour the control, giving an odds ratio of 37.0 with an exact 95\%
+interval of 9.9 to 311 (Table~\ref{tab:q3-pair}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Paired McNemar tests. $b$: call responds, control does not; $c$: the reverse.}\label{tab:q3-pair}
+  \small
+  \begin{tabular}{lrrrrr}
+    \toprule
+    Outcome & $b$ & $c$ & OR & 95\% CI & Exact $p$ \\
+    \midrule
+    Any response & 74 & 2 & 37.0 & 9.9--311 & $<0.001$ \\
+    Heads-up & 45 & 3 & 15.0 & 4.8--75.5 & $<0.001$ \\
+    Vocalisation & 73 & 2 & 36.5 & 9.7--307 & $<0.001$ \\
+    Approach & 23 & 0 & $\infty$ & $\geq5.7$ & $<0.001$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Two comparisons bracket this estimate. Restricting to the 49 pairs that share a distance lowers the
+odds ratio to 13.5 ($p<0.001$): part of the full-sample effect comes from call trials having been
+played, on average, slightly closer. The pooled unpaired comparison gives 12.4. The order of the
+three numbers --- 37.0 paired, 13.5 distance-matched, 12.4 pooled --- measures the value of the
+design, and it also anticipates the next section: once distance is allowed to vary within a pair,
+the call effect shrinks by a factor of nearly three.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.40\textwidth]{figs/fig3_rates.png}
+  \caption{Response rates by behaviour with Wilson 95\% confidence intervals.}\label{fig:q3-rates}
+\end{figure}
+
+\subsection{Raw structure by factor level}\label{sec:q3-strata}
+
+Table~\ref{tab:q3-strata} cross-tabulates response against each factor within the call trials, so
+that call and control are never mixed.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Response rate by level of each factor, call trials only ($n=139$), with Wilson 95\%
+  confidence intervals.}\label{tab:q3-strata}
+  \small
+  \begin{tabular}{llrrr}
+    \toprule
+    Factor & Level & $n$ & Responses & Rate \% [95\% CI] \\
+    \midrule
+    Context & after & 36 & 19 & 52.8 [37.0, 68.0] \\
+            & commuting & 65 & 35 & 53.8 [41.9, 65.4] \\
+            & searching & 38 & 36 & 94.7 [82.7, 98.5] \\
+    \midrule
+    Call type & flat & 48 & 29 & 60.4 [46.3, 73.0] \\
+              & mod & 33 & 21 & 63.6 [46.6, 77.8] \\
+              & tv & 58 & 40 & 69.0 [56.2, 79.4] \\
+    \midrule
+    Distance & 5--30 m & 13 & 11 & 84.6 [57.8, 95.7] \\
+             & 31--60 m & 49 & 31 & 63.3 [49.3, 75.3] \\
+             & 61--100 m & 62 & 36 & 58.1 [45.7, 69.5] \\
+             & 101--150 m & 10 & 7 & 70.0 [39.7, 89.2] \\
+             & 151--200 m & 5 & 5 & 100.0 [56.6, 100.0] \\
+    \midrule
+    Group size & 1--3 & 39 & 35 & 89.7 [76.4, 95.9] \\
+               & 4--8 & 34 & 23 & 67.6 [50.8, 80.9] \\
+               & 9--15 & 32 & 21 & 65.6 [48.3, 79.6] \\
+               & 16--40 & 34 & 11 & 32.4 [19.1, 49.2] \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Three features drive the modelling. The context contrast is dramatic in the raw table (94.7\% in
+searching against about 53\% otherwise) and is a contrast between small and large groups, because
+the median group size is 2 in searching and 15 in commuting. Distance is non-monotone: the two
+upper bands exceed the 61--100~m band, but they contain 10 and 5 trials, and every one of the five
+trials at 200~m responded. Group size alone shows a monotone gradient, from 89.7\% to 32.4\% across
+four bands.
+
+\subsection{Four factors in one model}\label{sec:q3-factors}
+
+The problem asks for context, call type, distance and group size in a common model. We fit a
+generalised estimating equation \cite{ref4} with a logit link, an exchangeable working correlation
+within experiment, and the four factors additively, over the valid inference range
+$d\geq20$~m ($n=269$, 139 clusters):
+\begin{equation}\label{eq:gee}
+  \operatorname{logit}\,\Prob(R_{ij}=1)
+  = \beta_0 + \beta_{\mathrm{CT}} + \beta_C + \beta_D \log d_{ij} + \beta_N N_{ij}.
+\end{equation}
+
+\begin{table}[htbp]
+  \centering
+  \caption{GEE estimates for any response over the valid range ($n=269$, 139 clusters). OR: odds
+  ratio. The last row is the full-sample distance coefficient, reported for comparison.}\label{tab:q3-gee}
+  \small
+  \begin{tabular}{lrrr}
+    \toprule
+    Term & OR & 95\% CI & $p$ \\
+    \midrule
+    flat vs control & 14.88 & 6.63--33.40 & $<0.001$ \\
+    mod vs control & 19.82 & 7.37--53.24 & $<0.001$ \\
+    tv vs control & 26.30 & 10.62--65.17 & $<0.001$ \\
+    $\log$ distance (per $e$-fold) & 0.904 & 0.475--1.720 & 0.758 \\
+    Group size (per bird) & 0.940 & 0.899--0.983 & 0.0066 \\
+    Context: commuting vs after & 0.851 & 0.349--2.075 & 0.723 \\
+    Context: searching vs after & 2.096 & 0.747--5.885 & 0.160 \\
+    \midrule
+    \multicolumn{4}{l}{Full sample ($n=278$): $\log$ distance 0.491 [0.291, 0.829], $p=0.008$} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.40\textwidth]{figs/fig5_forest.png}
+  \caption{Adjusted odds ratios from Equation~\eqref{eq:gee}. Filled markers indicate $p<0.05$.}\label{fig:q3-forest}
+\end{figure}
+
+All three call types differ strongly from the control, and the point estimates increase from flat
+(14.9) through modulated (19.8) to two-voice (26.3), with overlapping intervals. Response falls with group size: each additional bird multiplies
+the odds by 0.94, so a group of 20 has about half the odds of a group of 8. Context is not
+significant after adjustment, which is the expected consequence of the group-size confound.
+
+Distance does not enter the model over the valid range: the coefficient is 0.904 (0.48--1.72). The
+full-sample value of 0.491 is set by the nine trials at $\leq10$~m, where at 5~m all six ---
+including three controls --- responded (Table~
+\ref{tab:prox}). Response over 20--200~m is flat in
+distance, and the distance dependence of communication effectiveness is carried by the signal
+alone.
+
+\begin{remark}
+The negative group-size coefficient is a strong identification. If the $n$ individuals of a group
+responded independently with probability $\pi$, the probability of at least one response would be
+$1-(1-\pi)^n$, increasing in $n$; the fitted slope is negative and significant. Response is
+therefore a group-level event, and the coefficient measures a property of groups rather than of
+individuals.
+\end{remark}
+
+\subsection{The eight response combinations}\label{sec:q3-combos}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Response-combination shares. H = heads-up, V = vocalisation, A = approach.}\label{tab:q3-combos}
+  \small
+  \begin{tabular}{llrr}
+    \toprule
+    Code & Combination & Call (\%) & Control (\%) \\
+    \midrule
+    000 & none & 49 (35.3) & 121 (87.1) \\
+    100 & H only & 10 (7.2) & 13 (9.4) \\
+    010 & V only & 29 (20.9) & 5 (3.6) \\
+    001 & A only & 1 (0.7) & 0 (0.0) \\
+    110 & H and V & 28 (20.1) & 0 (0.0) \\
+    101 & H and A & 3 (2.2) & 0 (0.0) \\
+    011 & V and A & 5 (3.6) & 0 (0.0) \\
+    111 & H, V and A & 14 (10.1) & 0 (0.0) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.42\textwidth]{figs/fig4_combos.png}
+  \caption{Share of trials in each response combination.}\label{fig:q3-combos}
+\end{figure}
+
+Under playback the dominant pattern is vocalisation, alone or with heads-up; under control 87.1\%
+of trials are in the no-response cell and every remaining cell is heads-up or vocal-only. No
+control trial produced approach, in isolation or in combination.
+
+Testing whether playback changes the distribution requires a paired test, because the two
+distributions come from the same 139 experiments. A Stuart--Maxwell test \cite{ref6} on the
+$8\times8$ paired table gives $W=72.9$ on 7 degrees of freedom ($p<0.001$); a permutation test that
+swaps call and control labels within each pair 5000 times gives $p=0.0002$. We quote the permutation
+value, because the asymptotic statistic is sensitive to the structurally empty cells (control has
+two cells occupied out of eight).
+
+Whether \emph{call type} shifts the probability of a \emph{specific} combination is a different
+question and the data are thin. A contingency test of call type by combination among call trials
+gives $p=0.137$ with 58\% of expected counts below five. The direction is consistent --- two-voice
+calls produce more approach and more vocal-only behaviour than flat calls --- and the evidence does
+not reach significance. This is a power limit imposed by 139 trials and eight cells, not evidence
+that call type is irrelevant: the recruitment model of Appendix~A.4, which collapses the eight
+cells into one event, finds call-type odds ratios of 47--73.
+
+\subsection{Time to response}\label{sec:q3-latency}
+
+Define the response time as the earliest of the three latencies, $T=\min(T_H,T_V,T_A)$. A trial in
+which no behaviour occurs is right-censored at the observation window $W=60$~s. Of the 108
+responding trials (90 call, 18 control) nine have a latency of zero; these are immediate reactions
+recorded at the resolution of the protocol, and a point mass at zero is not compatible with a
+continuous log-normal likelihood, so they are excluded and reported separately. Restricting to the
+valid range leaves 92 trials.
+
+The three behaviours are not equally fast, and Table~\ref{tab:q3-perbehaviour} reports each of them
+together with the intensity measure the problem names alongside its latency: vocalisation count,
+heads-up duration and approach duration.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Response latency and intensity by behaviour, all trials. Latency is in seconds among
+  responders; intensity is the corresponding response-intensity measure, in seconds for the two
+  durations and in calls for the count.}\label{tab:q3-perbehaviour}
+  \small
+  \begin{tabular}{lrrrr}
+    \toprule
+    Behaviour & Events & Latency median [IQR] & Intensity median & Intensity maximum \\
+    \midrule
+    Heads-up & 68 & 2.0 [1.0, 3.0]~s & 19~s & 60~s \\
+    Vocalisation & 81 & 3.1 [1.7, 5.5]~s & 3 calls & 19 calls \\
+    Approach & 23 & 8.0 [5.0, 13.5]~s & 32~s & 60~s \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Latency increases in the order in which the behaviours enter a response: heads-up at 2.0~s,
+vocalisation at 3.1~s, approach at 8.0~s. Fitting the model of \eqref{eq:aft} to heads-up and to
+vocalisation separately returns distance multipliers of 1.11 ($p=0.10$) and 1.30 ($p=0.12$), both
+consistent with the 1.19 of the combined model below; approach has 23 events, which supports a
+descriptive report rather than a seven-parameter model. The combined first-response time is
+therefore the primary quantity, and its three components are reported in
+Table~\ref{tab:q3-perbehaviour}.
+
+The intensity measures are bounded by the observation window: 7 of the 23 approach durations and 4 of
+the 68 heads-up durations sit exactly at 60~s, the same window that censors non-responders.
+
+The model is two-part. The first part is the response probability of Equation~\eqref{eq:gee}; the
+second is a log-normal accelerated-failure-time model fitted to the responders with experiment-level
+clustering:
+\begin{equation}\label{eq:aft}
+  \log T_i = \beta_0 + \beta_{\mathrm{CT}} + \beta_C + \beta_D \log d_i + \beta_N N_i
+  + \varepsilon_i, \qquad \varepsilon_i \sim N(0,\sigma^2).
+\end{equation}
+Coefficients are time multipliers, $\exp(\beta)$: a value above one means a longer time to respond.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Two-part log-normal AFT model for time to first response ($n=92$ responders over the
+  valid range, nine zero latencies excluded). The reference category is control.}\label{tab:q3-aft}
+  \small
+  \begin{tabular}{lrrr}
+    \toprule
+    Term & Time multiplier $\exp(\beta)$ & 95\% CI & $p$ \\
+    \midrule
+    flat vs control & 1.202 & 0.65--2.22 & 0.556 \\
+    mod vs control & 0.970 & 0.52--1.80 & 0.922 \\
+    tv vs control & 1.418 & 0.75--2.70 & 0.288 \\
+    $\log$ distance (per $e$-fold) & 1.190 & 0.85--1.67 & 0.311 \\
+    Group size (per bird) & 1.000 & 0.978--1.023 & 0.974 \\
+    Context: commuting vs after & 0.798 & 0.53--1.19 & 0.268 \\
+    Context: searching vs after & 0.714 & 0.47--1.09 & 0.119 \\
+    \midrule
+    $\sigma$ (log scale) & \multicolumn{3}{r}{0.770} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The latency model is flat in every covariate. Call type does not change the time to respond --- the
+three multipliers lie within 45\% of one another and all intervals contain one --- and neither do
+distance, group size or context. The full-sample fit gives a distance multiplier of 1.27
+(1.08--1.48, $p=0.004$); the difference from 1.19 arises from the same six trials at 5--10~m, which
+are both the shortest latencies and the leftmost points of the design. Within the range the
+experiment observes, response probability and response time are both distance-invariant, and what
+varies with distance is the signal.
+
+Two summaries are reported together because they answer different questions. The \emph{conditional}
+median is the median among birds that respond; the \emph{unconditional} restricted mean survival
+time $\mathrm{RMST}(W)=\int_0^{W}S(t)\,dt$ \cite{ref8} keeps the non-responders in the denominator
+and answers the operational question: after a single playback, how much response time should be
+expected on average?
+
+\begin{prop}{RMST decomposition}\label{prop:rmst}
+For the two-part model with response probability $p$ and conditional survival $S_c$,
+$S(t)=(1-p)+p\,S_c(t)$, hence
+\begin{equation}
+  \mathrm{RMST}(W)=W(1-p)+p\,\E\bigl[\min(T,W)\mid T\leq W\bigr].
+\end{equation}
+The first term is the censoring mass and the second the contribution of the responders.
+\end{prop}
+\begin{proofsketch}
+Integrate $S$ term by term over $[0,W]$: $\int_0^W(1-p)\,dt=W(1-p)$, and
+$\int_0^W pS_c(t)\,dt=p\,\E[\min(T,W)\mid T\leq W]$ by the survival-function identity for a
+non-negative random variable truncated at $W$.
+\end{proofsketch}
+
+With $W=60$ and a conditional mean between 2.6 and 4.7~s, the censoring term accounts for 87--94\%
+of the RMST. The RMST is therefore, to within a few per cent, an affine function of the response
+probability, and its ordering across call types is the ordering of $p$ --- which
+Table~\ref{tab:q3-gee} shows to be non-significant. The apparent paradox of a
+higher response probability with a longer conditional latency at 50~m (two-voice: 0.695 and 2.82~s
+against flat: 0.564 and 2.39~s) is resolved exactly by the decomposition: two-voice calls wait less
+in total (20.9~s against 28.0~s) because 13 percentage points more birds respond, and the extra
+0.4~s among responders is a second-order term.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.40\textwidth]{figs/fig6_km.png}
+  \caption{Kaplan--Meier curves of time to first response by call type, with non-responders
+  censored at 60~s.}\label{fig:q3-km}
+\end{figure}
+
+\subsection{Representative numerical predictions}\label{sec:q3-table}
+
+Table~\ref{tab:q3-pred} gives the required numerical table for a representative group of eight
+penguins in the commuting context at 50, 100 and 150~m. Every cell is a model prediction from
+Equations~\eqref{eq:gee} and~\eqref{eq:aft}, not a raw average.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Predicted response probability, conditional median latency and restricted mean survival
+  time. Conditions: $N=8$, commuting context. Brackets: 95\% interval for the conditional median.}\label{tab:q3-pred}
+  \small
+  \begin{tabular}{llrrr}
+    \toprule
+    Call type & Distance (m) & $P(\text{response})$ & Conditional median (s) & $\mathrm{RMST}(60)$ (s) \\
+    \midrule
+    flat & 50 & 0.564 & 2.39 [1.63, 3.51] & 28.0 \\
+    flat & 100 & 0.546 & 2.70 [1.81, 4.01] & 29.2 \\
+    flat & 150 & 0.536 & 2.89 [1.82, 4.59] & 29.9 \\
+    mod & 50 & 0.632 & 1.93 [1.32, 2.82] & 23.7 \\
+    mod & 100 & 0.616 & 2.18 [1.42, 3.33] & 24.8 \\
+    mod & 150 & 0.606 & 2.34 [1.41, 3.86] & 25.5 \\
+    tv & 50 & 0.695 & 2.82 [2.09, 3.80] & 20.9 \\
+    tv & 100 & 0.680 & 3.18 [2.30, 4.39] & 22.1 \\
+    tv & 150 & 0.671 & 3.41 [2.28, 5.11] & 22.8 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The table has two readings and they must not be averaged. The response probability is set by the
+call type and essentially independent of distance within 20--150~m, and its ordering (two-voice
+above modulated above flat) is stable. The conditional median tells how quickly a bird that does
+respond acts: two-voice responders are about 0.4~s slower than flat responders, a difference
+smaller than the intervals. The RMST combines the two and is dominated by the first, which is what
+Proposition~\ref{prop:rmst} requires.
+
+\subsection{No response is not no perception}\label{sec:q3-perception}
+
+The problem states that non-response must be scored as no response and must not be read as evidence
+that the stimulus was not perceived. We formalise the distinction by decomposing the response
+probability into perception and willingness:
+\begin{align}
+  \Prob(\text{response}) &= q(d)\,r_t ,\label{eq:decomp}\\
+  \Prob(\text{not perceived}) &= 1-q(d),\\
+  \Prob(\text{perceived but no response}) &= q(d)-\Prob(\text{response}),
+\end{align}
+where $q(d)$ is the probability that the call is recognised at distance $d$ and $r_t$ the
+probability of responding conditional on recognition.
+
+Two exact statements locate the decomposition.
+
+First, $q\equiv1$ is a hard upper bound: no trial can respond without perceiving, so under that
+bound the flat call at 100~m places 45.4\% of trials in the perceived-but-silent category and none
+in the not-perceived category. Second, fidelity is not a perception probability. At 100~m the
+composite fidelity of the flat call is 0.446, below the observed response probability of 0.546;
+setting $q=F$ would force $r>1$, which is impossible. The two quantities live on different scales
+--- a correlation between waveforms and a probability of behaviour --- and the inequality detects
+the category error.
+
+We therefore use $F(d)$ as a monotone index of recognition difficulty, report $q\equiv1$ as the
+upper bound and $q\in[0.5,1]$ as a sensitivity grid. The operational content is direct: silence
+overstates deafness, and a rule that equates the two shortens every buffer.

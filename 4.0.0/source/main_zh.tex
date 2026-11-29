@@ -1,0 +1,93 @@
+% !Mode:: "TeX:UTF-8"
+% 2026 APMCM C 题 -- 中文参考版（提交稿为英文版 main.tex）
+% 编译：xelatex main_zh.tex（跑两遍）
+\documentclass{apmcmthesis}
+\renewcommand*{\baselinestretch}{1.18}
+\geometry{top=24mm,bottom=24mm,left=25mm,right=25mm}
+
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+% ulem (loaded by the class) turns \emph into an underline; use bold for CJK emphasis
+\renewcommand{\emph}[1]{\textbf{#1}}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+
+\newcounter{propn}
+\newenvironment{prop}[1]{\par\medskip\noindent\refstepcounter{propn}\textbf{命题 \thepropn（#1）}\ }{\par\medskip}
+\newenvironment{proofsketch}{\par\noindent\textit{证明.}\ }{\par\medskip}
+\newenvironment{remark}{\par\noindent\textit{注.}\ }{\par\medskip}
+
+\graphicspath{{./}}
+\setlength{\emergencystretch}{1.5em}
+
+\titleformat{\section}{\centering\normalfont\Large\bfseries}{\thesection.}{.5em}{}
+
+%%%%%%%%%%%% 相关信息 %%%%%%%%%%%%%%%%%%%%%%%%%%%
+\tihao{C}
+\baominghao{apmcm26312322}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+\pagestyle{frontmatterstyle}
+
+\begin{abstract}
+非洲企鹅（\textit{Spheniscus demersus}）极度濒危，在海上依靠声学通信维持群体联系、招募同伴。题目给出 108 条海面叫声、139 对匹配试验中的 278 次回放，以及七个距离（4--256 m）上的传播相关性。本文依次回答四个问题。
+
+\textbf{问题 1——叫声的声学刻画与分类。}峰值频率是唯一能把 flat 与另外两类分开的共有特征（$H=12.28$，Holm 校正 $p=0.013$；Holm 校正成对 $p=0.0051$ 与 $0.0314$），而 modulated 与 two-voice 在所有连续特征上都无法区分，只在结构上不同。仅用六项特征的分类器宏平均 $F_1$ 为 0.458，对照 0.407 的多数类准确率，按日期留出下为 0.363；加入第二基频与脉冲率存在指示后的 0.952 是在复原类别标签，而非声学可分性，因为第二基频出现在全部 24 条 two-voice 叫声中、其他叫声都没有，而每一条 flat 叫声都没有脉冲率。
+
+\textbf{问题 2——传播、保真度与有效距离。}flat 在每一档阈值、每一种模型族下都排最后，而 two-voice 在潜在识别档传得最远：$\tau=0.5$ 时为 84.7 m（flat）、144.6 m（modulated）、169.7 m（two-voice），跨三档的模型族范围为 34--89、57--151、52--185 m；$\tau=0.7$ 时降到 35.4、77.7、79.3 m。保真度在 32 m 内近乎持平，64--256 m 之间下降为原来的四分之一。复合指标对三个相关分量等权，其中两个近乎共线（频谱图与幅度谱 $r=0.81$--$0.97$），这是一个中性选择；只有包络能改变类型排序，256 m 处 two-voice 对 modulated 的临界权重为 $w^*=0.49$。two-voice 领先 modulated 0--35 m，唯一例外是 $\tau=0.7$ 下柔性样条的 $-4$ m。
+
+\textbf{问题 3——回放实验中的行为响应。}自然叫声把响应率从 12.9\% 提高到 64.8\%（McNemar OR $=37.0$，95\% CI 9.9--311），这是配对估计，距离匹配后降到 13.5，池化 OR 为 12.4。在 20--200 m 内，叫声类型（相对对照 OR 14.9--26.3，区间重叠）与群体规模（每只 OR 0.94，$p=0.007$）与响应相关，而距离（OR 0.90，0.48--1.72）与情境（$p=0.72$ 与 $0.16$）均无可检出效应。播放改变八种响应组合（配对置换 $p=0.0002$）；条件中位潜伏期为 1.9--3.4 s，沉默并不等于未感知。
+
+\textbf{问题 4——通信有效性与保护。}通信有效性指数 $\mathrm{CEI}(d)=F_t(d)\,P_{\mathrm{recruit},t}(c)$ 是两个必要条件的乘积，而非加权和；情境通过 $P_{\mathrm{recruit}}$ 进入，并在 $d_0=50$ m 处取值，因为其距离系数 1.46（0.74--2.90）与 1 无法区分；在这一不拒绝的前提下，其等值集恰为保真度等值集。半径为 35--85 m（flat）、78--145 m（modulated）、79--170 m（two-voice）；85 m 缓冲使三类都保持在 0.50 及以上，200 m 缓冲只保住 0.24、0.36、0.41，3 dB 的船舶噪声上升会拿走 flat 半径的 26\% 与 two-voice 半径的 17\%。$\rho=1$ 时，50 m 处的期望响应个体数为 4.3--5.7。
+
+\keywords{配对回放设计 \quad 复合保真度 \quad 删失潜伏期 \quad 通信有效性指数 \quad 可识别性}
+\end{abstract}
+
+\newpage
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\newpage
+\pagestyle{mainmatterstyle}
+\setcounter{page}{1}
+
+\input{sections_zh/intro}
+\input{sections_zh/data}
+\input{sections_zh/q1}
+\input{sections_zh/q2}
+\input{sections_zh/q3}
+\input{sections_zh/q4}
+\input{sections_zh/discussion}
+\input{sections_zh/conclusion}
+
+\footnotesize
+\begin{thebibliography}{9}
+\bibitem{ref1} Pichegru, L., et al. (2012). Behavioural inertia places a top marine predator at
+risk from environmental change. \textit{Marine Biology}, 159: 1191--1200.
+\bibitem{ref2} Favaro, L., et al. (2016). Vocal individuality cues in the African penguin.
+\textit{Bioacoustics}, 25(2): 155--171.
+\bibitem{ref3} Thiebault, A., et al. (2019). Seabird acoustic communication at sea.
+\textit{Scientific Reports}, 9: 12445.
+\bibitem{ref4} Liang, K.-Y., Zeger, S. L. (1986). Longitudinal data analysis using generalized
+linear models. \textit{Biometrika}, 73(1): 13--22.
+\bibitem{ref5} McNemar, Q. (1947). Note on the sampling error of the difference between correlated
+proportions. \textit{Psychometrika}, 12(2): 153--157.
+\bibitem{ref6} Stuart, A. (1955). A test for homogeneity of the marginal distributions in a two-way
+classification. \textit{Biometrika}, 42(3/4): 412--416.
+\bibitem{ref7} Efron, B., Tibshirani, R. (1994). \textit{An Introduction to the Bootstrap}.
+Chapman \& Hall/CRC.
+\bibitem{ref8} Royston, P., Parmar, M. K. B. (2013). Restricted mean survival time.
+\textit{BMC Medical Research Methodology}, 13: 152.
+\end{thebibliography}
+
+\newpage
+\appendix
+\section{可复现性与数据说明}
+\input{sections_zh/appendix}
+
+\end{document}
