@@ -8,12 +8,16 @@
 \usepackage{url}
 \usepackage[hidelinks]{hyperref}
 
+% ulem (loaded by the class) turns \emph into an underline; restore italics
+\renewcommand{\emph}[1]{\textit{#1}}
+
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\E}{\mathbb{E}}
 \newcommand{\Prob}{\mathbb{P}}
 
 % lightweight theorem-like blocks (no extra package dependency)
-\newenvironment{prop}[1]{\par\medskip\noindent\textbf{Proposition #1.}\ }{\par\medskip}
+\newcounter{propn}
+\newenvironment{prop}[1]{\par\medskip\noindent\refstepcounter{propn}\textbf{Proposition \thepropn\ (#1).}\ }{\par\medskip}
 \newenvironment{proofsketch}{\par\noindent\textit{Proof.}\ }{\par\medskip}
 \newenvironment{remark}{\par\noindent\textit{Remark.}\ }{\par\medskip}
 

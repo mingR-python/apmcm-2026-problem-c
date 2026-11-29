@@ -8,11 +8,15 @@
 \usepackage{url}
 \usepackage[hidelinks]{hyperref}
 
+% ulem (loaded by the class) turns \emph into an underline; use bold for CJK emphasis
+\renewcommand{\emph}[1]{\textbf{#1}}
+
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\E}{\mathbb{E}}
 \newcommand{\Prob}{\mathbb{P}}
 
-\newenvironment{prop}[1]{\par\medskip\noindent\textbf{命题 #1.}\ }{\par\medskip}
+\newcounter{propn}
+\newenvironment{prop}[1]{\par\medskip\noindent\refstepcounter{propn}\textbf{命题 \thepropn（#1）}\ }{\par\medskip}
 \newenvironment{proofsketch}{\par\noindent\textit{证明.}\ }{\par\medskip}
 \newenvironment{remark}{\par\noindent\textit{注.}\ }{\par\medskip}
 
@@ -38,7 +42,7 @@
 \textbf{声学。}三类叫声的差别在频谱位置上，不在时长或带宽上。峰值频率通过 Holm 校正
 （$H=12.28$，$p=0.013$）；第一基频边缘（$p=0.052$），中位频率不通过（$p=0.161$）。只用六项
 共有连续特征的分类器宏平均 $F_1$ 为 0.458（而多数类基线为 0.407）。加入「是否存在第二基频」
-后升到 0.952 —— 这不是分类变好了，而是	extbf{在复原类别定义}：第二基频的存在与 two-voice 标签
+后升到 0.952 —— 这不是分类变好了，而是\textbf{在复原类别定义}：第二基频的存在与 two-voice 标签
 严格等价（命题 1）。
 
 \textbf{传播。}三种相关性融合成复合保真度 $F_t(d)$，32 m 内近乎持平，64--256 m 之间下降为
@@ -56,7 +60,7 @@ two-voice 对 modulated 的领先在每一族中都不为负，幅度从 0 到 3
 
 \textbf{保护。}定义通信有效性指数 $\mathrm{CEI}(d)=F_t(d)\,P_{\mathrm{recruit},t}$，它是两个
 必要条件的乘积，而非可互相补偿的加权和。由于招募概率在可识别范围内不随距离变化，索引的等值集
-恰为保真度等值集（命题 4）：	extbf{通信的距离极限是声学的，不是动机的}。据此把保护决策从「一个半径」
+恰为保真度等值集（命题 4）：\textbf{通信的距离极限是声学的，不是动机的}。据此把保护决策从「一个半径」
 改写为「一个要守住的保真度等级」，给出 85 / 145 / 170 / 200 m 四档带宽各自保住的保真度。
 
 \keywords{配对回放设计 \quad 复合保真度 \quad 删失潜伏期 \quad 通信有效性指数 \quad 可识别性}
