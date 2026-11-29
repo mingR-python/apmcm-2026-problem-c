@@ -1,0 +1,182 @@
+\section{Problem 1: acoustic characterisation and classification}\label{sec:q1}
+
+\subsection{Descriptive structure}
+
+The dataset contains 108 calls: 44 flat, 40 modulated and 24 two-voice. Six descriptors are
+available for every call --- duration, the first fundamental $F_{01}$, the peak frequency and the
+three spectral quartiles --- and two further descriptors exist only for some types: the second
+fundamental $F_{02}$ for all 24 two-voice calls and for no other call, and the pulse rate for 34 of
+40 modulated and 20 of 24 two-voice calls and for no flat call.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Descriptive statistics of the six shared acoustic features. Median [Q1, Q3].}\label{tab:q1-desc}
+  \small
+  \begin{tabular}{lrrr}
+    \toprule
+    Feature & flat ($n=44$) & mod ($n=40$) & tv ($n=24$) \\
+    \midrule
+    Duration (s) & 0.367 [0.315, 0.432] & 0.394 [0.349, 0.446] & 0.383 [0.344, 0.462] \\
+    $F_{01}$ (Hz) & 298.0 [266.8, 310.0] & 287.0 [271.5, 298.5] & 274.5 [263.8, 282.0] \\
+    Fpeak (Hz) & 916.0 [825.5, 964.3] & 831.0 [285.0, 906.8] & 829.5 [296.0, 912.8] \\
+    Q25 (Hz) & 537.5 [468.0, 622.3] & 501.0 [460.3, 557.3] & 495.0 [407.0, 587.3] \\
+    Q50 (Hz) & 908.0 [825.5, 937.0] & 864.5 [821.5, 900.0] & 844.5 [826.8, 891.5] \\
+    Q75 (Hz) & 1099.0 [986.0, 1195.8] & 1097.5 [1030.3, 1151.0] & 1083.0 [1018.3, 1118.8] \\
+    \midrule
+    $F_{02}$ (Hz) & absent & absent & 303.5 [299.8, 315.8] \\
+    PulseRate (Hz) & absent & 28.4 [21.7, 35.7] & 31.1 [27.5, 35.3] \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.78\textwidth]{figs/fig1_features.png}
+  \caption{Distributions of the six shared acoustic features by call type. Boxes show the
+  interquartile range, the white line the median, and whiskers extend to 1.5 times the
+  interquartile range.}\label{fig:q1-features}
+\end{figure}
+
+Two features of Table~\ref{tab:q1-desc} shape the analysis. Duration is almost constant across
+types (medians 0.367, 0.394, 0.383~s), so it carries no discriminative information. Peak
+frequency is strongly right-skewed for modulated and two-voice calls: the medians are 831 and
+830~Hz, the lower quartiles about 290~Hz, and the means (667 and 676~Hz) sit far below the medians.
+A handful of low-frequency outliers inflate the variance, which is why rank tests are the
+appropriate instrument.
+
+\subsection{Two nonparametric tests}
+
+We apply a Kruskal--Wallis test to each of the six shared features and correct the six $p$-values
+with the Holm procedure. The features that survive enter a pairwise Mann--Whitney analysis,
+Holm-corrected together with the modified--two-voice comparison of pulse rate
+(Tables~\ref{tab:q1-kw} and~\ref{tab:q1-pair}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Kruskal--Wallis across the three call types, Holm-corrected over six features.}\label{tab:q1-kw}
+  \small
+  \begin{tabular}{lrrr}
+    \toprule
+    Feature & $H$ (2 df) & Holm-adjusted $p$ & $\varepsilon^2$ \\
+    \midrule
+    Duration & 2.523 & 0.850 & 0.005 \\
+    $F_{01}$ & 9.144 & 0.052 & 0.068 \\
+    Fpeak & 12.280 & 0.013 & 0.098 \\
+    Q25 & 2.157 & 0.850 & 0.001 \\
+    Q50 & 6.425 & 0.161 & 0.042 \\
+    Q75 & 0.520 & 0.850 & 0.000 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Peak frequency is the only feature that survives correction. $F_{01}$ is marginal ($p=0.052$) and
+Q50 does not survive ($p=0.161$), although both decrease monotonically from flat through modulated
+to two-voice. The effect sizes order the same way: $\varepsilon^2=0.098$ for peak frequency
+against 0.068 for $F_{01}$, 0.042 for Q50 and essentially zero for duration, Q25 and Q75.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Pairwise Mann--Whitney tests, Holm-corrected. Rank-biserial $r$ is positive when the
+  first type tends to take larger values.}\label{tab:q1-pair}
+  \small
+  \begin{tabular}{llrr}
+    \toprule
+    Feature & Comparison & Adjusted $p$ & Rank-biserial $r$ \\
+    \midrule
+    Fpeak & flat vs mod & 0.0051 & 0.409 \\
+    Fpeak & flat vs tv & 0.0314 & 0.379 \\
+    Fpeak & mod vs tv & 0.956 & $-0.009$ \\
+    PulseRate & mod vs tv & 0.557 & $-0.179$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The separation is between flat and the other two types and nowhere else. Flat differs from both in
+peak frequency; modulated and two-voice do not differ from each other in any continuous descriptor.
+The three-way structure of the problem is therefore carried by one boundary on the frequency axis,
+and the internal distinction between modulated and two-voice is carried by the presence of a second
+fundamental, which is a structural feature rather than a measurement.
+
+\subsection{Classification and the leakage identity}\label{sec:q1-leak}
+
+The problem asks for a classifier and for the macro-averaged $F_1$. The classes are unbalanced
+(44/40/24) against a majority-class baseline of 0.407. We fit a random forest and a multinomial
+logistic regression under two feature scopes: a \emph{shared} scope using the six features
+available for all calls, and a \emph{full} scope adding the presence indicators for $F_{02}$ and
+for the pulse rate. Both are evaluated by stratified five-fold cross-validation repeated five
+times, with hyper-parameters tuned on an inner three-fold split, and additionally by holding out
+whole recording dates.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Classification performance (mean over five repeats of stratified five-fold
+  cross-validation).}\label{tab:q1-cv}
+  \small
+  \begin{tabular}{llrrrrr}
+    \toprule
+    Scope & Model & Accuracy & Macro-$F_1$ & Recall flat & Recall mod & Recall tv \\
+    \midrule
+    Shared & Random forest & 0.470 & 0.458 & 0.523 & 0.450 & 0.408 \\
+    Shared & Logistic & 0.385 & 0.373 & 0.482 & 0.265 & 0.408 \\
+    Full & Random forest & 0.944 & 0.952 & 1.000 & 0.850 & 1.000 \\
+    Full & Logistic & 0.939 & 0.947 & 0.986 & 0.850 & 1.000 \\
+    \midrule
+    \multicolumn{2}{l}{Date holdout, shared forest} & 0.389 & 0.363 & --- & --- & --- \\
+    \multicolumn{2}{l}{Date holdout, full forest} & 0.944 & 0.952 & --- & --- & --- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{prop}{1 (structural indicators identify the class)}\label{prop:leak}
+Let $X$ be the indicator that $F_{02}$ is present and $Y$ the indicator that the pulse rate is
+present. Then $X=\mathbf{1}\{\text{tv}\}$ exactly, and $Y=0$ for every flat call. Consequently any
+classifier that uses $X$ attains perfect recall on two-voice calls and errors only on modulated
+calls, and its accuracy measures the recovery of the class definition rather than the acoustic
+separability of the call types.
+\end{prop}
+\begin{proofsketch}
+$X$ takes the value 1 on 24 rows, all two-voice, and 0 on the other 84, so $X$ is a bijection onto
+the two-voice label. $Y$ is 1 on 34 of 40 modulated and 20 of 24 two-voice rows and 0 on all 44
+flat rows, so $Y=0$ implies flat and the only errors available to a rule based on $(X,Y)$ lie
+among the ten modulated and four two-voice rows with no pulse rate. The measured recalls
+(1.000 and 0.850) reproduce this bound.
+\end{proofsketch}
+
+The honest measure of acoustic separability is therefore the shared-scope result, 0.458, which sits
+0.05 above the majority-class baseline and falls to 0.363 when whole dates are held out. We report
+both scopes because the contrast is the result: the call types are defined, not merely described,
+by a second band and a pulse train.
+
+\subsection{Which indicators carry forward}
+
+Permutation importance and marginal significance rank the features differently. Importance
+concentrates on $F_{01}$ (0.084) and Q50 (0.033), with Fpeak lower (0.019); Holm correction selects
+Fpeak alone. The two criteria measure different things --- conditional use inside an ensemble
+against marginal separation between groups --- and Fpeak separates flat from the other two while
+being largely redundant with $F_{01}$ and Q50 once those are available. We carry forward the union
+of the two criteria, $\{F_{01}, \mathrm{Fpeak}, Q50\}$, and state the rule rather than the
+outcome: a feature enters if it is significant after correction \emph{or} ranked in the top two by
+permutation importance, because the two criteria are complementary and neither dominates.
+
+\subsection{Information function and transmission robustness}
+
+The acoustic evidence supports a division of labour that Section~\ref{sec:q2} tests physically.
+
+Flat calls have the highest first fundamental (298~Hz), the highest peak frequency (916~Hz), the
+narrowest interquartile width (562~Hz against 597 and 588~Hz) and no modulation. A narrow-band
+tone near 300~Hz is suited to interaural time-difference localisation and is easy to detect
+against low-frequency noise, but it carries little spectral fine structure: it signals presence
+more readily than identity.
+
+Modulated calls add a pulse train at 28.4~Hz and a broader peak distribution. Temporal modulation
+is redundant in the time domain, which is the redundancy that survives when the spectrum is
+distorted by multipath propagation.
+
+Two-voice calls carry a second fundamental at 303.5~Hz alongside the first at 274.5~Hz. This is
+the only structural feature unique to a call type, and it is redundancy across frequency bands: if
+one band is masked, the other still carries the pattern.
+
+These readings are hypotheses about function, and Sections~\ref{sec:q2} and~\ref{sec:q3} test
+them. What the data establish in this section is narrower and exact: the three types differ in
+where their spectral energy sits, and two of them differ in whether they carry a second band or a
+pulse train.

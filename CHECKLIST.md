@@ -7,7 +7,7 @@
 
 ## A. 命名与材料（最容易被取消资格）
 
-- [ ] 队号是 **13 位**（`apmcm263XXXXX`），且与报名系统完全一致。
+- [ ] 队号是 **13 位**（`apmcm26312322`），且与报名系统完全一致。
 - [ ] 报名系统里选的题目是 **C**，与论文内容一致（不一致 → 取消资格）。
 - [ ] 论文：`Capmcm<队号>.pdf`（例 `Capmcm26300001.pdf`）。
 - [ ] 控制页：`Capmcm<队号>cns.pdf` 或 `.jpg`（例 `Capmcm26300001cns.pdf`）。
@@ -49,10 +49,10 @@
 
 ## D. 支撑材料（已附上）
 
-- [x] 已打包 `Capmcm263XXXXXfj.zip`（832 KB），含 `code/ results/ figures/ MANIFEST.txt README.md`。
+- [x] 已打包 `Capmcm26312322fj.zip`（819 KB），含 `code/ results/ figures/ MANIFEST.txt README.md`。
 - [x] 不含赛题原始数据（Data01–11、Supplementary1–5、原始压缩包）。
 - [x] zip 内用 ASCII 文件名（`Q3_paired_test.csv` 等），避免解压乱码；`MANIFEST.txt` 给中英对照。
-- [ ] **提交前改名**：`Capmcm263XXXXXfj.zip` → `Capmcm<队号>fj.zip`（替换 13 位队号）。
+- [ ] **提交前改名**：`Capmcm26312322fj.zip` → `Capmcm<队号>fj.zip`（替换 13 位队号）。
 - [ ] 解压抽查：`code/`、`results/`、`figures/` 三层目录完整。
 - [ ] 论文附录仍保留软件名 + 源代码（A.5）。
 - [ ] 大小合理（当前 832 KB，不含原始数据）。
@@ -74,10 +74,10 @@
 | 项 | 状态 |
 |---|---|
 | 论文 PDF | ✅ 26 页，0 中文，第1页摘要/第2页目录，页眉 Page X of 24 |
-| 论文队号 | ⚠️ **占位符 `apmcm263XXXXX`，待替换** |
+| 论文队号 | ✅ 已填入 **apmcm26312322** |
 | 控制页 | ⏳ 模板已放，待填/签字/扫描 |
 | 摘要页 docx | ✅ 模板已放（论文第1页已含摘要） |
-| 支撑材料 | ✅ 已打包 `Capmcm263XXXXXfj.zip`（832 KB），**待改名为队号** |
+| 支撑材料 | ✅ 已打包 `Capmcm26312322fj.zip`（819 KB），**已按队号命名** |
 | 官方规范/模板 | ✅ 原样保留在 `00_Official_Rules_and_Templates/` |
 
 ---

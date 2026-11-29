@@ -1,0 +1,173 @@
+\section{Data, design and notation}\label{sec:data}
+
+\subsection{Three datasets}
+
+The problem supplies three kinds of evidence, summarised in Table~\ref{tab:data}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Datasets used in this paper.}\label{tab:data}
+  \small
+  \begin{tabular}{llll}
+    \toprule
+    Source & Content & Shape & Used in \\
+    \midrule
+    Data01 & acoustic measurements of sea-surface calls & 108 calls $\times$ 11 fields & Problem 1 \\
+    Data02 & playback trials, paired call/control & 278 rows = 139 pairs $\times$ 40 fields & Problem 3, 4 \\
+    Data03--11 & propagation correlations at 7 distances & 9 files $\times$ 300 rows $\times$ 7 distances & Problem 2, 4 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The acoustic file contains 44 flat, 40 modulated and 24 two-voice calls. Two fields are
+\emph{structurally} missing rather than lost: the second fundamental $F_{02}$ exists only for
+two-voice calls (24/24 present, 0/84 elsewhere), and the pulse rate is present for modulated
+(34/40) and two-voice (20/24) calls but never for flat calls (0/44). These are properties of the
+call types. Section~\ref{sec:q1} quantifies what follows from treating them as covariates.
+
+\subsection{The paired playback design}\label{sec:paired}
+
+Each of the 139 experiments (\texttt{expID}) contains exactly two rows: one natural call and one
+control, played on the same date and in the same behavioural context. This matched-pair structure
+is the most important fact in the dataset, and it determines the estimator.
+
+The comparison of interest is within-pair. Pooling the 139 call rows and the 139 control rows
+discards the matching and attenuates the effect: the pooled odds ratio is 12.4 against a paired
+McNemar odds ratio of 37.0 (Section~\ref{sec:q3-overall}). Matching is complete for date and
+context and incomplete for distance: all 139 pairs share a date and a context, 49 share a
+distance, and the remaining 90 differ by between $-150$ and $+120$~m. The pair is therefore the
+clustering unit --- generalised estimating equations with an exchangeable working correlation ---
+and the equal-distance subset is a sensitivity analysis.
+
+The 139 call trials reuse 28 distinct playback tracks (plus one pseudo-track for the control), a
+mean of 4.96 trials per track, with a track-level intraclass correlation of response of 0.079.
+We carry this as a sensitivity dimension rather than as a second random effect, because the number
+of tracks per call type is small (11, 7 and 10) and the variance component is not separable from
+the call-type contrast.
+
+\subsection{Derived outcomes}
+
+The response indicators in Data02 are derived quantities. The identities hold for all 278 rows
+without exception:
+\begin{align}
+  \text{HeadsUpYesNo} &= \mathbf{1}\{\text{HeadsUpDuration}>0\}, \\
+  \text{ApproachYesNo} &= \mathbf{1}\{\text{ApproachDuration}>0\}, \\
+  \text{VocalYesNo} &= \mathbf{1}\{\text{VocalNcalls}>\text{VocalNcallsBefore}\}, \\
+  \text{ResponseYesNo} &= \text{HeadsUp} \lor \text{Vocal} \lor \text{Approach}.
+\end{align}
+
+The third identity defines vocalisation as a \emph{net increase} over the pre-playback baseline.
+Four rows therefore have \texttt{VocalYesNo}$=0$ with \texttt{VocalNcalls}$>0$: the bird
+vocalised after playback but less than before. This is a definition; the rows are kept. Table~\ref{tab:defsens} recomputes the counts under three alternative definitions; the
+number of any-response trials moves between 108 and 112 and of controls between 18 and 20, so no
+conclusion in Section~\ref{sec:q3} depends on the convention.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Definitional sensitivity of the response counts (all 278 rows). S0 is the primary
+  definition.}\label{tab:defsens}
+  \small
+  \begin{tabular}{llrrr}
+    \toprule
+    Scenario & Definition & Vocal events & Any response & of which control \\
+    \midrule
+    S0 & net increase (primary) & 81 & 108 & 18 \\
+    S1 & any post-playback vocalisation & 85 & 111 & 20 \\
+    S2 & approach attempt (latency recorded) & 81 & 109 & 18 \\
+    S3 & S1 and S2 combined & 85 & 112 & 20 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{The valid inference range}\label{sec:valid}
+
+Nine trials were played at 10 m or closer, and at 5 m all six of them --- three calls and three
+\emph{controls} --- produced a response (Table~
+ef{tab:prox}). A control carries no call
+information, so these are proximity reactions to the vessel, not acoustic responses. The nine trials
+sit three units below every other trial on the log-distance axis and carry most of the leverage on a
+distance slope. The valid inference range is therefore $d\geq20$~m: 269 rows, 138 experiments.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Trials at 10 m or closer. The 5 m block is the proximity block: three of three controls
+  responded.}\label{tab:prox}
+  \small
+  \begin{tabular}{lrrrr}
+    \toprule
+    Distance & call rows & call responses & control rows & control responses \\
+    \midrule
+    5 m & 3 & 3 & 3 & 3 \\
+    10 m & 1 & 1 & 2 & 1 \\
+    \midrule
+    total & 4 & 4 & 5 & 4 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The paired comparison itself is unaffected: a pair is a single trial with both arms, and the
+call-versus-control contrast uses all 139 pairs. What the restriction removes is the *distance*
+gradient, and Section~\ref{sec:q3-factors} reports both estimates so that the reader can see what
+the restriction does.
+
+\subsection{The nested structure of the propagation data}
+
+Each of the nine propagation files contains 300 rows and seven columns, one per distance. The rows
+are not 300 independent trials. They form 30 contiguous blocks of ten rows, and each block is one
+call-level unit measured at all seven distances. A block indicator alone explains 55.7\%
+(two-voice), 72.2\% (flat) and 80.2\% (modulated) of the row-level variance; the median design
+effect is 6.46, so the effective sample size is about 46 per distance rather than 300. An interval
+computed by resampling rows independently is too narrow by a factor of about 2.5. Every uncertainty
+statement about the radii therefore uses a \emph{block} bootstrap over the 30 blocks
+\cite{ref7}.
+
+Within a call type the missing-value pattern is identical across the three metrics, which
+establishes that the three columns describe the same trials and may be averaged row-wise. Across
+call types the rows are not matched, because no trial identifier is shared; row $i$ of the flat file
+and row $i$ of the modulated file are different events.
+
+\subsection{Notation and assumptions}
+
+Table~\ref{tab:symbols} fixes the symbols. Five assumptions carry the analysis, each with the
+evidence that supports it and the sensitivity that tests it.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Symbols.}\label{tab:symbols}
+  \small
+  \begin{tabular}{ll}
+    \toprule
+    Symbol & Meaning \\
+    \midrule
+    $r_{m,t}(d)$ & mean correlation of metric $m\in\{\text{s},\text{a},\text{e}\}$ at distance $d$ \\
+    $F_t(d)$ & composite fidelity, Equation~\eqref{eq:fidelity} \\
+    $\tau$ & fidelity threshold (recognition tier) \\
+    $d^*(\tau)$ & effective range, the solution of $F_t(d)=\tau$ \\
+    $P_{\mathrm{any}}$, $P_{\mathrm{recruit}}$ & response, recruitment (approach or vocal) probability \\
+    $\mathrm{CEI}$ & communication effectiveness index, Equation~\eqref{eq:cei} \\
+    $\kappa$ & index threshold \\
+    $W$ & observation window, 60 s \\
+    $\rho$ & participating fraction within a responding group \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{description}[leftmargin=1.2em,itemsep=2pt]
+  \item[A1] \textbf{The three correlations measure one latent fidelity.} Supported by the strong
+        agreement between the spectrogram and amplitude-spectrum metrics ($r=0.81$--$0.97$ per call
+        type) and by a first principal component explaining 73.5--85.2\% of the variance. Equal
+        weighting is the neutral summary; the envelope weight is varied over $[0,1]$ in
+        Section~\ref{sec:q2-sens}.
+  \item[A2] \textbf{The pair is exchangeable within an experiment.} Justified by design (same date,
+        context, and in 49 pairs the same distance); relaxed by the equal-distance subset.
+  \item[A3] \textbf{Censoring is non-informative at $W=60$~s.} The window is not recorded; 60~s is
+        the upper bound of the duration field and exceeds the largest observed latency (47.8~s). We
+        vary $W$ over 48, 90 and 120~s.
+  \item[A4] \textbf{Response requires perception.} Under controls, 12.9\% of trials respond but
+        only 3.6\% vocalise and none approach; the recruitment event we use for the index is
+        therefore near-exclusive to natural calls, and Section~\ref{sec:q4-form} quantifies the
+        residual baseline.
+  \item[A5] \textbf{Fidelity and recruitment are multiplicatively separable.} Two necessary
+        conditions with an ecological reading; Proposition~\ref{prop:calib} states the empirical
+        content.
+\end{description}
